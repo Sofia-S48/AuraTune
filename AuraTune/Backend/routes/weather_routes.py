@@ -1,5 +1,6 @@
 from fastapi import APIRouter
-from APIs.weather_service import get_weather
+
+from APIs.weather_services import get_weather
 
 router = APIRouter(
     prefix="/weather",
