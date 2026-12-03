@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routes.weather_routes import router as weather_router
-from routes.deezer_routes import router as deezer_router
+from Routes.weather_routes import router as weather_router
+from Routes.deezer_routes import router as deezer_router
 
 
 # Create the FastAPI application
