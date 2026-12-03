@@ -85,22 +85,14 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Let's set your vibe" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KqA-Cc-JbU">
-                                <rect key="frame" x="80" y="113" width="237" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Let's set your vibe" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KqA-Cc-JbU">
+                                <rect key="frame" x="80" y="113" width="237" height="90"/>
                                 <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="A few things will help us create a playlist that fits your vibe" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRw-Ub-PID">
-                                <rect key="frame" x="26" y="164" width="341" height="60"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                             <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" distribution="equalSpacing" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="SMS-XD-BMC">
-                                <rect key="frame" x="26" y="261" width="340" height="362"/>
+                                <rect key="frame" x="26.666666666666657" y="261" width="340" height="362"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WcV-cW-HPd">
                                         <rect key="frame" x="0.0" y="0.0" width="340" height="110"/>
@@ -194,8 +186,8 @@
                                     <constraint firstAttribute="width" constant="340" id="GsI-0e-ShD"/>
                                 </constraints>
                             </stackView>
-                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tIW-Gu-PPq">
-                                <rect key="frame" x="58" y="711" width="280" height="56"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tIW-Gu-PPq">
+                                <rect key="frame" x="56.666666666666657" y="711" width="280" height="56"/>
                                 <color key="backgroundColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="280" id="nW4-eE-I7M"/>
@@ -214,9 +206,24 @@
                                     <segue destination="a7Z-kD-Nzv" kind="presentation" id="EAs-TG-UEU"/>
                                 </connections>
                             </button>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" misplaced="YES" text="A few things will help us create a playlist that fits your vibe" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRw-Ub-PID">
+                                <rect key="frame" x="16" y="191" width="353" height="38.333333333333329"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="BK3-Re-4DW"/>
                         <color key="backgroundColor" red="0.96078431369999995" green="0.94509803920000002" blue="0.90980392160000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="BK3-Re-4DW" firstAttribute="bottom" secondItem="tIW-Gu-PPq" secondAttribute="bottom" constant="75" id="4BJ-SR-iz5"/>
+                            <constraint firstAttribute="trailing" secondItem="iRw-Ub-PID" secondAttribute="trailing" constant="20" id="86y-zh-Y4w"/>
+                            <constraint firstItem="KqA-Cc-JbU" firstAttribute="centerX" secondItem="BK3-Re-4DW" secondAttribute="centerX" id="BJl-d8-ady"/>
+                            <constraint firstItem="tIW-Gu-PPq" firstAttribute="centerX" secondItem="BK3-Re-4DW" secondAttribute="centerX" id="O6v-WC-XZN"/>
+                            <constraint firstItem="SMS-XD-BMC" firstAttribute="centerX" secondItem="BK3-Re-4DW" secondAttribute="centerX" id="b1H-eW-udR"/>
+                            <constraint firstItem="KqA-Cc-JbU" firstAttribute="top" secondItem="BK3-Re-4DW" secondAttribute="top" constant="90" id="oyQ-Eg-AcR"/>
+                            <constraint firstItem="iRw-Ub-PID" firstAttribute="leading" secondItem="BK3-Re-4DW" secondAttribute="leading" constant="20" id="wKy-Vq-6Ma"/>
+                        </constraints>
                     </view>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="6Fz-KE-kfX" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

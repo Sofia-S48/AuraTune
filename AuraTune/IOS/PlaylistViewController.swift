@@ -1,6 +1,12 @@
 import UIKit
 import AVFoundation
 
+
+struct DeezerSearchResponse: Decodable {
+    let total: Int
+    let tracks: [Song]
+}
+
 class PlaylistViewController: UIViewController {
 
     @IBOutlet weak var playlistTitleLabel: UILabel!
@@ -13,29 +19,7 @@ class PlaylistViewController: UIViewController {
     var moodImage: UIImage?
     
     
-    var songs: [Song] = [
-        Song(
-            deezerID: 3128096,
-            title: "Yellow",
-            artist: "Coldplay",
-            albumCoverURL: "",
-            previewURL: nil
-        ),
-        Song(
-            deezerID: 3135556,
-            title: "Viva La Vida",
-            artist: "Coldplay",
-            albumCoverURL: "",
-            previewURL: nil
-        ),
-        Song(
-            deezerID: 3135557,
-            title: "Fix You",
-            artist: "Coldplay",
-            albumCoverURL: "",
-            previewURL: nil
-        )
-    ]
+    var songs: [Song] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -45,8 +29,53 @@ class PlaylistViewController: UIViewController {
         songTableView.delegate = self
 
         songTableView.rowHeight = 90
+        fetchSongs(query: "Coldplay")
+    }
+    
+    private let baseURL = "http://127.0.0.1:8000"
+
+    private func fetchSongs(query: String) {
+        guard let encodedQuery = query.addingPercentEncoding(
+            withAllowedCharacters: .urlQueryAllowed
+        ),
+        let url = URL(string: "\(baseURL)/deezer/search?query=\(encodedQuery)&limit=10")
+        else {
+            print("Invalid API URL")
+            return
+        }
+
+        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
+
+            if let error = error {
+                print("API Error:", error.localizedDescription)
+                return
+            }
+
+            guard let data = data else {
+                print("No data received")
+                return
+            }
+
+            do {
+                let result = try JSONDecoder().decode(
+                    DeezerSearchResponse.self,
+                    from: data
+                )
+
+                DispatchQueue.main.async {
+                    self?.songs = result.tracks
+                    self?.songTableView.reloadData()
+                    print("Loaded \(result.tracks.count) songs")
+                }
+
+            } catch {
+                print("JSON decoding error:", error)
+            }
+
+        }.resume()
     }
 }
+
 
 extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
 
@@ -71,6 +100,10 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
         cell.songTitleLabel.text = song.title
         cell.artistNameLabel.text = song.artist
         cell.previewURL = song.previewURL
+        
+        cell.onPlayTapped = { [weak self] in
+            self?.togglePreview(for: song, at: indexPath)
+        }
         
         if let imageURL = URL(string: song.albumCoverURL),
            !song.albumCoverURL.isEmpty {
