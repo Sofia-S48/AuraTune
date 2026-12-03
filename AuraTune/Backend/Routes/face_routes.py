@@ -1,6 +1,6 @@
 from flask import Blueprint, Flask, app, request, jsonify
 import requests
-from Service import analyze_face
+from APIs.face_service import analyze_face
 
 #Using blueprints because we just need 1 flask app but we have the endpoints in multiple files, so we can register the blueprints in the main app file
 face_bp = Blueprint("face", __name__)
@@ -39,6 +39,3 @@ def analyze_expression():
             "success": False,
             "message": str(error)
         }), 500
-
-if __name__ == "__main__":
-    app.run(debug=True)
