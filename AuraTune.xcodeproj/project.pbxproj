@@ -4581,7 +4581,6 @@
 				"Backend/APIs/__pycache__/deezer_services.cpython-313.pyc",
 				"Backend/APIs/__pycache__/gemini_service.cpython-313.pyc",
 				"Backend/APIs/__pycache__/weather_services.cpython-313.pyc",
-				Backend/APIs/ReadMeApi.txt,
 				Backend/README.txt,
 				"Backend/Routes/__pycache__/deezer_routes.cpython-313.pyc",
 				"Backend/Routes/__pycache__/gemini_routes.cpython-313.pyc",
@@ -4730,11 +4729,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/AuraTune/Backend/.venv/lib/python3.13/site-packages/pydantic_core",
-					"$(PROJECT_DIR)/AuraTune/Backend/.venv/lib/python3.13/site-packages/cryptography/hazmat/bindings",
-				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				"LIBRARY_SEARCH_PATHS[arch=*]" = "$(inherited)";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sofia.AuraTune;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -4763,11 +4759,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				LIBRARY_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(PROJECT_DIR)/AuraTune/Backend/.venv/lib/python3.13/site-packages/pydantic_core",
-					"$(PROJECT_DIR)/AuraTune/Backend/.venv/lib/python3.13/site-packages/cryptography/hazmat/bindings",
-				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				"LIBRARY_SEARCH_PATHS[arch=*]" = "$(inherited)";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sofia.AuraTune;
 				PRODUCT_NAME = "$(TARGET_NAME)";
