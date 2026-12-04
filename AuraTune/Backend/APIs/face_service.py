@@ -29,7 +29,6 @@ def analyze_face(image_file):
 
     # These are the attributes needed according to the Detect API
     # we're using in Face++.
-
     data = {
         "api_key": api_key,
         "api_secret": api_secret,
@@ -37,9 +36,10 @@ def analyze_face(image_file):
     }
 
     # FastAPI UploadFile uses .file and .content_type.
-
     image_file.file.seek(0)
 
+    #The first represents the original file name, the second the
+    #underlying file object, and the thirs the MIME type like
     files = {
         "image_file": (
             image_file.filename,
@@ -48,6 +48,7 @@ def analyze_face(image_file):
         )
     }
 
+    #Send the image to Face++ for analysis. The timeout is set to 30 seconds to avoid long waits.
     response = requests.post(
         FACEPP_API_URL,
         data=data,
@@ -56,8 +57,11 @@ def analyze_face(image_file):
     )
 
     response.raise_for_status()
-
     result = response.json()
+
+    #It may return an error, so we check first before retrieving faces
+    if "faces" not in result:
+        raise ValueError("Invalid response received from Face++.")
 
     faces = result.get("faces", [])
 
@@ -67,19 +71,17 @@ def analyze_face(image_file):
             "message": "No face detected."
         }
 
-    analyzed_faces = []
+    # Get the first detected face
+    first_face = faces[0]
+    #Find the dominant emotion by comparing confidence values (getting the max)
+    emotions = first_face["attributes"]["emotion"]
 
-    for face in faces:
+    dominant_emotion = max(emotions, key=emotions.get)
 
-        emotions = face["attributes"]["emotion"]
-
-        dominant_emotion = max(emotions, key=emotions.get)
-
-        analyzed_faces.append({
-            "dominant_emotion": dominant_emotion
-        })
-
+    #The API returns an array of faces and emotions, but our app only need
+    #the dominant emotion of the first detected face (as the user is expected to take
+    #a selfie with only them in frame).
     return {
         "success": True,
-        "faces": analyzed_faces
+        "dominant_emotion": dominant_emotion
     }
