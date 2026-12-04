@@ -34,6 +34,8 @@ struct FaceRecognitionService {
 
         let (data, _) = try await URLSession.shared.data(for: request)
 
+        //Because of the codable, we can easily decode the JSON response into a FaceExpressionResponse object
+        //This is what will be used in the SwiftUI and then added as an attribute to our helper MusicRecommendationViewModel.swift
         return try JSONDecoder().decode(
             FaceExpressionResponse.self,
             from: data

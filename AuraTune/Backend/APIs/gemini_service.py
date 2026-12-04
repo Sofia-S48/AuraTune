@@ -13,7 +13,7 @@ load_dotenv(BASE_DIR / ".env")
 MODEL_NAME = "gemini-3.8-flash"
 
 
-def generate_songs(prompt):
+def generate_songs(transcript, weather, emotion):
     """
     Receives a text prompt and generates song recommendations
     in JSON format, containing each song's artist and title.
@@ -24,10 +24,25 @@ def generate_songs(prompt):
     if not api_key:
         raise ValueError("Gemini API key is missing.")
 
-    if not prompt or not prompt.strip():
-        raise ValueError("The prompt cannot be empty.")
-
     client = genai.Client(api_key=api_key)
+
+    prompt = f"""
+    Spoken music preferences:
+    {transcript}
+
+    Weather:
+    {weather}
+
+    Detected facial expression:
+    {emotion}
+
+    Consider all filters to create the playlist without
+    specifically fixating on one.
+
+    Recommend up to 10 songs.
+
+    Use real songs and artists only.
+    """
 
     instructions = f"""
     You are a music recommendation assistant for AuraTune.
@@ -37,9 +52,11 @@ def generate_songs(prompt):
     Consider the user's preferred:
     - Music genres
     - Mood
-    - Energy level
     - Favorite artists
     - Musical decades
+    - Weather context
+
+    Consider all filters together when generating recommendations.
 
     Return only songs that match the user's preferences.
 
