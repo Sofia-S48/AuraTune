@@ -77,10 +77,10 @@
             </objects>
             <point key="canvasLocation" x="139.69465648854961" y="3.5211267605633805"/>
         </scene>
-        <!--View Controller-->
+        <!--Vibe View Controller-->
         <scene sceneID="HmH-cP-hZH">
             <objects>
-                <viewController id="kgf-XL-4Nv" sceneMemberID="viewController">
+                <viewController id="kgf-XL-4Nv" customClass="VibeViewController" customModule="AuraTune" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="W73-kW-6lO">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -91,8 +91,8 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" distribution="equalSpacing" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="SMS-XD-BMC">
-                                <rect key="frame" x="26.666666666666657" y="261" width="340" height="362"/>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="SMS-XD-BMC">
+                                <rect key="frame" x="26.666666666666657" y="202" width="340" height="362"/>
                                 <subviews>
                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WcV-cW-HPd">
                                         <rect key="frame" x="0.0" y="0.0" width="340" height="110"/>
@@ -203,10 +203,10 @@
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                                 <connections>
-                                    <segue destination="a7Z-kD-Nzv" kind="presentation" id="EAs-TG-UEU"/>
+                                    <segue destination="a7Z-kD-Nzv" kind="presentation" identifier="GoToMic" id="EAs-TG-UEU"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" misplaced="YES" text="A few things will help us create a playlist that fits your vibe" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRw-Ub-PID">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="A few things will help us create a playlist that fits your vibe" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iRw-Ub-PID">
                                 <rect key="frame" x="16" y="191" width="353" height="38.333333333333329"/>
                                 <fontDescription key="fontDescription" type="system" pointSize="16"/>
                                 <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
@@ -219,10 +219,12 @@
                             <constraint firstItem="BK3-Re-4DW" firstAttribute="bottom" secondItem="tIW-Gu-PPq" secondAttribute="bottom" constant="75" id="4BJ-SR-iz5"/>
                             <constraint firstAttribute="trailing" secondItem="iRw-Ub-PID" secondAttribute="trailing" constant="20" id="86y-zh-Y4w"/>
                             <constraint firstItem="KqA-Cc-JbU" firstAttribute="centerX" secondItem="BK3-Re-4DW" secondAttribute="centerX" id="BJl-d8-ady"/>
+                            <constraint firstItem="SMS-XD-BMC" firstAttribute="top" secondItem="iRw-Ub-PID" secondAttribute="bottom" constant="32" id="HPW-hr-4xe"/>
                             <constraint firstItem="tIW-Gu-PPq" firstAttribute="centerX" secondItem="BK3-Re-4DW" secondAttribute="centerX" id="O6v-WC-XZN"/>
                             <constraint firstItem="SMS-XD-BMC" firstAttribute="centerX" secondItem="BK3-Re-4DW" secondAttribute="centerX" id="b1H-eW-udR"/>
                             <constraint firstItem="KqA-Cc-JbU" firstAttribute="top" secondItem="BK3-Re-4DW" secondAttribute="top" constant="90" id="oyQ-Eg-AcR"/>
                             <constraint firstItem="iRw-Ub-PID" firstAttribute="leading" secondItem="BK3-Re-4DW" secondAttribute="leading" constant="20" id="wKy-Vq-6Ma"/>
+                            <constraint firstItem="iRw-Ub-PID" firstAttribute="top" secondItem="KqA-Cc-JbU" secondAttribute="bottom" constant="8" id="xNj-UV-ico"/>
                         </constraints>
                     </view>
                 </viewController>
@@ -230,61 +232,83 @@
             </objects>
             <point key="canvasLocation" x="773.28244274809163" y="3.5211267605633805"/>
         </scene>
-        <!--View Controller-->
+        <!--Preferences View Controller-->
         <scene sceneID="6wv-Qi-zNu">
             <objects>
-                <viewController storyboardIdentifier="VoicePreferencesVC" id="a7Z-kD-Nzv" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="VoicePreferencesVC" id="a7Z-kD-Nzv" customClass="PreferencesViewController" customModule="AuraTune" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" restorationIdentifier="VoicePreferencesViewController" id="vYM-d9-PoH">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Tell us what you love" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nA3-7o-bx0">
-                                <rect key="frame" x="63" y="101" width="267" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Speak naturally. We'll use your answers to personalize your playlist" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xeh-e4-ASn">
-                                <rect key="frame" x="40" y="143" width="313" height="60"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                                <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Tell us about your music preferences" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xiG-yv-zSq">
-                                <rect key="frame" x="43" y="227" width="308" height="22"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2K5-JO-5o5">
-                                <rect key="frame" x="126" y="356" width="140" height="140"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="backgroundColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="">
-                                    <backgroundConfiguration key="background" cornerRadius="70" strokeWidth="140" strokeOutset="140">
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="equalSpacing" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="vou-ra-pqI">
+                                <rect key="frame" x="24" y="35" width="345" height="681"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tell us what you love" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nA3-7o-bx0">
+                                        <rect key="frame" x="39.333333333333343" y="0.0" width="266.33333333333326" height="33.666666666666664"/>
+                                        <fontDescription key="fontDescription" type="boldSystem" pointSize="28"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Speak naturally. We'll use your answers to personalize your playlist" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xeh-e4-ASn">
+                                        <rect key="frame" x="15.666666666666657" y="78.333333333333329" width="314" height="36"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="314" id="jRR-th-5sv"/>
+                                        </constraints>
+                                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                        <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tell us about your music preferences" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xiG-yv-zSq">
+                                        <rect key="frame" x="19" y="159.33333333333334" width="307.33333333333331" height="21.666666666666657"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="18"/>
+                                        <nil key="textColor"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mention your favorite genre, artist you love   &amp; fav decade " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bUH-vt-4TB">
+                                        <rect key="frame" x="16" y="225.66666666666669" width="313" height="33.666666666666686"/>
+                                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
+                                        <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="2K5-JO-5o5">
+                                        <rect key="frame" x="112.66666666666666" y="304" width="120" height="140"/>
                                         <color key="backgroundColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                        <imageReference key="image" image="microphone" catalog="system" symbolScale="large" variableValue="0.0"/>
-                                    </backgroundConfiguration>
-                                </buttonConfiguration>
-                            </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Tap to start speaking" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tNe-wg-qlV">
-                                <rect key="frame" x="120" y="513" width="153" height="20"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
-                                <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="wave" translatesAutoresizingMaskIntoConstraints="NO" id="tuH-WF-8AQ">
-                                <rect key="frame" x="76" y="529" width="240" height="128"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
-                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bmQ-dG-GuX">
-                                <rect key="frame" x="56" y="653" width="280" height="56"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="120" id="Yra-g9-2EV"/>
+                                            <constraint firstAttribute="height" constant="140" id="h2h-Qb-17r"/>
+                                        </constraints>
+                                        <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title="">
+                                            <backgroundConfiguration key="background" cornerRadius="70" strokeWidth="140" strokeOutset="140">
+                                                <color key="backgroundColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                                <imageReference key="image" image="microphone" catalog="system" symbolScale="large" variableValue="0.0"/>
+                                            </backgroundConfiguration>
+                                        </buttonConfiguration>
+                                        <connections>
+                                            <action selector="recordButtonTapped:" destination="a7Z-kD-Nzv" eventType="touchUpInside" id="Afa-zP-Cny"/>
+                                        </connections>
+                                    </button>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tap to start speaking" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="tNe-wg-qlV">
+                                        <rect key="frame" x="96.333333333333329" y="489" width="152.33333333333337" height="19.333333333333314"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                        <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wave" translatesAutoresizingMaskIntoConstraints="NO" id="tuH-WF-8AQ">
+                                        <rect key="frame" x="52.666666666666686" y="553" width="240" height="128"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" constant="240" id="jMX-SZ-JFn"/>
+                                            <constraint firstAttribute="height" constant="128" id="mjU-Gj-Zgh"/>
+                                        </constraints>
+                                    </imageView>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="2K5-JO-5o5" firstAttribute="centerX" secondItem="vou-ra-pqI" secondAttribute="centerX" id="tLg-Ng-ggt"/>
+                                </constraints>
+                            </stackView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="bmQ-dG-GuX">
+                                <rect key="frame" x="56.666666666666657" y="736" width="280" height="56"/>
                                 <color key="backgroundColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="280" id="KxI-J2-8pL"/>
@@ -300,20 +324,26 @@
                                     </userDefinedRuntimeAttribute>
                                 </userDefinedRuntimeAttributes>
                                 <connections>
-                                    <segue destination="kYP-Oo-Tx5" kind="presentation" id="PYv-RU-kgo"/>
+                                    <action selector="continueTapped:" destination="a7Z-kD-Nzv" eventType="touchUpInside" id="ZAc-4E-DL7"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Mention your favorite genre, artist you love   &amp; fav decade " textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="bUH-vt-4TB">
-                                <rect key="frame" x="46" y="257" width="302" height="70"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="14"/>
-                                <color key="textColor" red="0.47058823529999999" green="0.56470588239999997" blue="0.47058823529999999" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="zkq-YG-oEm"/>
                         <color key="backgroundColor" red="0.96078431369999995" green="0.94509803920000002" blue="0.90980392160000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="zkq-YG-oEm" firstAttribute="trailing" secondItem="vou-ra-pqI" secondAttribute="trailing" constant="24" id="A4o-Cm-n6d"/>
+                            <constraint firstItem="vou-ra-pqI" firstAttribute="leading" secondItem="zkq-YG-oEm" secondAttribute="leading" constant="24" id="GTF-kp-yR6"/>
+                            <constraint firstItem="vou-ra-pqI" firstAttribute="top" secondItem="zkq-YG-oEm" secondAttribute="top" constant="35" id="TT7-Ub-IC6"/>
+                            <constraint firstItem="zkq-YG-oEm" firstAttribute="bottom" secondItem="bmQ-dG-GuX" secondAttribute="bottom" constant="50" id="Xmz-Ih-WuP"/>
+                            <constraint firstItem="bmQ-dG-GuX" firstAttribute="centerX" secondItem="vYM-d9-PoH" secondAttribute="centerX" id="ZOn-i0-thw"/>
+                            <constraint firstItem="bmQ-dG-GuX" firstAttribute="top" secondItem="vou-ra-pqI" secondAttribute="bottom" constant="20" id="wfd-GL-zBA"/>
+                        </constraints>
                     </view>
+                    <connections>
+                        <outlet property="continueButton" destination="bmQ-dG-GuX" id="VCa-JN-6q2"/>
+                        <outlet property="recordButton" destination="2K5-JO-5o5" id="CnV-9Q-Xvk"/>
+                        <segue destination="kYP-Oo-Tx5" kind="show" identifier="GoToCamera" id="JnO-kh-ULe"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="9Fe-b9-O4N" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -365,8 +395,8 @@
                                     <action selector="takePictureTapped:" destination="kYP-Oo-Tx5" eventType="touchUpInside" id="nJd-Zh-gUG"/>
                                 </connections>
                             </button>
-                            <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" misplaced="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wxb-Qr-nA4">
-                                <rect key="frame" x="56" y="618" width="280" height="54"/>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="wxb-Qr-nA4">
+                                <rect key="frame" x="148.66666666666666" y="523.66666666666663" width="96" height="34.333333333333371"/>
                                 <color key="backgroundColor" red="0.6588235294117647" green="0.69411764705882351" blue="0.62352941176470589" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Continue">
@@ -407,6 +437,7 @@
                             <constraint firstItem="R7K-n0-T12" firstAttribute="centerX" secondItem="SZF-hh-hMu" secondAttribute="centerX" id="Whp-3r-Sz4"/>
                             <constraint firstItem="dgu-eK-bzd" firstAttribute="leading" secondItem="CTv-xX-los" secondAttribute="leading" constant="30" id="Wif-46-6ja"/>
                             <constraint firstItem="dgu-eK-bzd" firstAttribute="centerX" secondItem="SZF-hh-hMu" secondAttribute="centerX" id="YLL-gn-0ow"/>
+                            <constraint firstItem="wxb-Qr-nA4" firstAttribute="centerX" secondItem="SZF-hh-hMu" secondAttribute="centerX" id="afy-ea-oUN"/>
                             <constraint firstItem="cXs-fg-3rk" firstAttribute="centerX" secondItem="SZF-hh-hMu" secondAttribute="centerX" id="er9-hx-h56"/>
                             <constraint firstItem="R7K-n0-T12" firstAttribute="top" secondItem="PKi-XR-8Sj" secondAttribute="bottom" constant="12" id="f0a-VK-vye"/>
                             <constraint firstItem="CTv-xX-los" firstAttribute="trailing" secondItem="R7K-n0-T12" secondAttribute="trailing" constant="25" id="fKu-uD-EpM"/>
@@ -416,6 +447,7 @@
                             <constraint firstItem="PKi-XR-8Sj" firstAttribute="top" secondItem="CTv-xX-los" secondAttribute="top" constant="55" id="y2e-cv-bA4"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="aN1-cN-ZvL"/>
                     <connections>
                         <outlet property="continueButton" destination="wxb-Qr-nA4" id="Bdm-K2-KT9"/>
                         <outlet property="moodImageView" destination="ShO-Ft-zJd" id="E8b-mS-CeN"/>

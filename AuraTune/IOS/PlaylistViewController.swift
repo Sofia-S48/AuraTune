@@ -2,10 +2,7 @@ import UIKit
 import AVFoundation
 
 
-struct DeezerSearchResponse: Decodable {
-    let total: Int
-    let tracks: [Song]
-}
+
 
 class PlaylistViewController: UIViewController {
 
@@ -17,20 +14,39 @@ class PlaylistViewController: UIViewController {
     private var currentPlayingIndexPath: IndexPath?
     private var playbackObserver: NSObjectProtocol?
     var moodImage: UIImage?
-    
-    
+    var viewModel: MusicRecommendationViewModel!
     var songs: [Song] = []
 
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+
         print("Playlist Results screen loaded!")
 
         songTableView.dataSource = self
         songTableView.delegate = self
-
         songTableView.rowHeight = 90
-        fetchSongs(query: "Coldplay")
+
+        generatePlaylist()
     }
+
+    private func generatePlaylist() {
+
+        Task {
+            await viewModel.generatePlaylist()
+
+            songs = viewModel.deezerSongs
+
+            songTableView.reloadData()
+
+            if let error = viewModel.errorMessage {
+                print("Playlist error:", error)
+            } else {
+                print("Loaded \(songs.count) recommended songs")
+            }
+        }
+    }
+
     
     private let baseURL = "http://127.0.0.1:8000"
 
@@ -105,8 +121,9 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
             self?.togglePreview(for: song, at: indexPath)
         }
         
-        if let imageURL = URL(string: song.albumCoverURL),
-           !song.albumCoverURL.isEmpty {
+        if let albumCoverURL = song.albumCoverURL,
+           !albumCoverURL.isEmpty,
+           let imageURL = URL(string: albumCoverURL) {
 
             URLSession.shared.dataTask(with: imageURL) { data, _, _ in
                 guard let data = data,
