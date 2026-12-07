@@ -591,18 +591,30 @@
                                                         <integer key="value" value="14"/>
                                                     </userDefinedRuntimeAttribute>
                                                 </userDefinedRuntimeAttributes>
+                                                <connections>
+                                                    <action selector="createSpotifyPlaylistTapped:" destination="gvs-Gg-mpS" eventType="touchUpInside" id="nCw-Pj-UE3"/>
+                                                </connections>
                                             </button>
                                         </subviews>
                                         <constraints>
                                             <constraint firstItem="zg6-rn-aFh" firstAttribute="width" secondItem="9Du-cP-mOu" secondAttribute="width" id="zU5-Im-zdV"/>
                                         </constraints>
                                     </stackView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Error Message" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="y43-Es-swf">
+                                        <rect key="frame" x="20" y="795" width="353" height="17"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                        <color key="textColor" red="0.4823529412" green="0.14117647059999999" blue="0.10980392160000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                 </subviews>
                                 <constraints>
+                                    <constraint firstItem="8DM-xc-DME" firstAttribute="trailing" secondItem="y43-Es-swf" secondAttribute="trailing" constant="20" id="2zc-jE-1Ov"/>
                                     <constraint firstItem="9Du-cP-mOu" firstAttribute="leading" secondItem="8DM-xc-DME" secondAttribute="leading" id="Glf-IO-cJp"/>
                                     <constraint firstItem="9Du-cP-mOu" firstAttribute="bottom" secondItem="3ik-xd-jI4" secondAttribute="bottom" constant="48.666666666666671" id="Pj4-3V-w00"/>
                                     <constraint firstItem="9Du-cP-mOu" firstAttribute="top" secondItem="3ik-xd-jI4" secondAttribute="top" constant="20" id="Yzp-Xf-r8a"/>
                                     <constraint firstItem="8DM-xc-DME" firstAttribute="trailing" secondItem="9Du-cP-mOu" secondAttribute="trailing" id="b2L-Pa-IWI"/>
+                                    <constraint firstItem="y43-Es-swf" firstAttribute="leading" secondItem="8DM-xc-DME" secondAttribute="leading" constant="20" id="ljQ-mB-AtF"/>
+                                    <constraint firstItem="8DM-xc-DME" firstAttribute="bottom" secondItem="y43-Es-swf" secondAttribute="bottom" constant="30" id="w9O-zu-PMR"/>
                                 </constraints>
                                 <viewLayoutGuide key="contentLayoutGuide" id="3ik-xd-jI4"/>
                                 <viewLayoutGuide key="frameLayoutGuide" id="8DM-xc-DME"/>
@@ -619,8 +631,10 @@
                     </view>
                     <connections>
                         <outlet property="createSpotifyButton" destination="ML5-Yp-bsN" id="ZuY-V1-UBq"/>
+                        <outlet property="errorLabel" destination="y43-Es-swf" id="BIo-X4-BcH"/>
                         <outlet property="playlistTitleLabel" destination="hQt-aA-XFU" id="KCH-eg-RNC"/>
                         <outlet property="songTableView" destination="zg6-rn-aFh" id="KfW-KL-pCE"/>
+                        <segue destination="W3d-F2-fnv" kind="show" identifier="showSpotifySuccess" id="cgp-6m-Xrd"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="SDR-XG-Gja" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -632,7 +646,7 @@
             <objects>
                 <viewController storyboardIdentifier="SpotifySuccessVC" id="W3d-F2-fnv" customClass="SpotifySuccessViewController" customModule="AuraTune" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="pOk-Y3-hPP">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                        <rect key="frame" x="0.0" y="0.0" width="393" height="842"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" axis="vertical" alignment="center" spacing="18" translatesAutoresizingMaskIntoConstraints="NO" id="bWu-nn-4CF">
@@ -697,6 +711,7 @@
                             <constraint firstItem="bWu-nn-4CF" firstAttribute="leading" secondItem="4Sh-8a-jQg" secondAttribute="leading" constant="30" id="fdu-rh-TPG"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" id="w8n-zN-LEz"/>
                     <connections>
                         <outlet property="backToAuraTuneButton" destination="Geh-27-NsN" id="ywB-Is-w7C"/>
                         <outlet property="openSpotifyButton" destination="cE3-R9-44g" id="VcY-BR-wN0"/>

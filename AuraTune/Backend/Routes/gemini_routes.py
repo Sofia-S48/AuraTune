@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from APIs.gemini_service import generate_songs
@@ -8,10 +9,6 @@ router = APIRouter(
 )
 
 
-#Because we're sending a geminiRequest struct in services in swift, we need to tell
-#Python what to do with that json it recieves and what it is, that's why we need this
-#in this case, as that turns into the 3 different parameters
-#Notice we use it as the parameter request
 class GeminiRequest(BaseModel):
     transcript: str
     weather: str
@@ -21,7 +18,6 @@ class GeminiRequest(BaseModel):
 @router.post("/generate-songs")
 def generate_song_recommendations(request: GeminiRequest):
 
-#Check all fields contain the info needed
     if not request.transcript.strip():
         raise HTTPException(
             status_code=400,
@@ -41,7 +37,6 @@ def generate_song_recommendations(request: GeminiRequest):
         )
 
     try:
-        #Call the function with the fields of the GeminiRequest obj
         result = generate_songs(
             request.transcript,
             request.weather,
@@ -60,9 +55,30 @@ def generate_song_recommendations(request: GeminiRequest):
         )
 
     except Exception as error:
-        print("Gemini error:", error)
+        print("Gemini error:", repr(error))
 
-        raise HTTPException(
-            status_code=500,
-            detail="Could not generate song recommendations."
-        )
+        # Read the status code returned by the Gemini SDK.
+        status_code = getattr(error, "code", None)
+
+        try:
+            status_code = int(status_code)
+        except (TypeError, ValueError):
+            status_code = None
+
+        if status_code == 429:
+            raise HTTPException(
+                status_code=429,
+                detail="Gemini is experiencing high demand or has reached its usage quota. Please try again later."
+            )
+
+        elif status_code == 503:
+            raise HTTPException(
+                status_code=503,
+                detail="Gemini is temporarily unavailable due to high server demand. Please try again shortly."
+            )
+
+        else:
+            raise HTTPException(
+                status_code=502,
+                detail="Gemini could not generate your playlist. Please try again."
+            )

@@ -10,12 +10,17 @@ class PlaylistViewController: UIViewController {
     @IBOutlet weak var songTableView: UITableView!
     @IBOutlet weak var createSpotifyButton: UIButton!
     
+    @IBOutlet weak var errorLabel: UILabel!
+    
     private var audioPlayer: AVPlayer?
     private var currentPlayingIndexPath: IndexPath?
     private var playbackObserver: NSObjectProtocol?
     var moodImage: UIImage?
     var viewModel: MusicRecommendationViewModel!
     var songs: [Song] = []
+    
+    
+    private let spotifyService = SpotifyService()
 
     
     override func viewDidLoad() {
@@ -26,6 +31,8 @@ class PlaylistViewController: UIViewController {
         songTableView.dataSource = self
         songTableView.delegate = self
         songTableView.rowHeight = 90
+        
+        errorLabel.isHidden = true
 
         generatePlaylist()
     }
@@ -40,9 +47,10 @@ class PlaylistViewController: UIViewController {
             songTableView.reloadData()
 
             if let error = viewModel.errorMessage {
-                print("Playlist error:", error)
+                errorLabel.text = error
+                errorLabel.isHidden = false
             } else {
-                print("Loaded \(songs.count) recommended songs")
+                errorLabel.isHidden = true
             }
         }
     }
@@ -199,4 +207,84 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
             self.currentPlayingIndexPath = nil
         }
     }
+    
+    @IBAction func createSpotifyPlaylistTapped(_ sender: UIButton) {
+
+        guard !songs.isEmpty else {
+            errorLabel.text = "No songs available to add."
+            errorLabel.isHidden = false
+            return
+        }
+
+        createSpotifyButton.isEnabled = false
+        createSpotifyButton.setTitle("Connecting...", for: .normal)
+
+        SpotifyAuthManager.shared.login { [weak self] result in
+
+            guard let self = self else { return }
+
+            switch result {
+
+            case .success(let accessToken):
+
+                Task {
+                    do {
+                        let playlistURL = try await self.spotifyService.createPlaylist(
+                            songs: self.songs,
+                            accessToken: accessToken
+                        )
+
+                        await MainActor.run {
+                            self.createSpotifyButton.isEnabled = true
+                            self.createSpotifyButton.setTitle(
+                                "Create Spotify Playlist",
+                                for: .normal
+                            )
+
+                            self.performSegue(
+                                withIdentifier: "showSpotifySuccess",
+                                sender: playlistURL
+                            )
+                        }
+
+                    } catch {
+                        await MainActor.run {
+                            self.errorLabel.text = error.localizedDescription
+                            self.errorLabel.isHidden = false
+                            self.createSpotifyButton.isEnabled = true
+                            self.createSpotifyButton.setTitle(
+                                "Create Spotify Playlist",
+                                for: .normal
+                            )
+                        }
+                    }
+                }
+
+            case .failure(let error):
+
+                self.errorLabel.text = error.localizedDescription
+                self.errorLabel.isHidden = false
+                self.createSpotifyButton.isEnabled = true
+                self.createSpotifyButton.setTitle(
+                    "Create Spotify Playlist",
+                    for: .normal
+                )
+            }
+        }
+    }
+    
+    
+    override func prepare(
+        for segue: UIStoryboardSegue,
+        sender: Any?
+    ) {
+        if segue.identifier == "showSpotifySuccess",
+           let destination = segue.destination as? SpotifySuccessViewController,
+           let playlistURL = sender as? URL {
+
+            destination.spotifyPlaylistURL = playlistURL
+        }
+    }
+    
+    
 }

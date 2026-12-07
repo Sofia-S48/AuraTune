@@ -19,28 +19,42 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
 
         locationManager.delegate = self
         locationManager.requestWhenInUseAuthorization()
+        print("Starting weather request...")
     }
 
     func locationManagerDidChangeAuthorization(
         _ manager: CLLocationManager
     ) {
+        print("Authorization status: \(manager.authorizationStatus.rawValue)")
+
         switch manager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
+            print("Location authorized. Requesting location...")
             manager.requestLocation()
 
         case .denied, .restricted:
+            print("Location permission denied.")
             viewModel.errorMessage = "Location permission is required for weather."
 
         default:
+            print("Waiting for location permission...")
             break
         }
     }
-
     func locationManager(
         _ manager: CLLocationManager,
         didUpdateLocations locations: [CLLocation]
     ) {
-        guard let location = locations.first else { return }
+        print("Location received!")
+
+        guard let location = locations.first else {
+            print("No location found.")
+            return
+        }
+
+        print("Latitude: \(location.coordinate.latitude)")
+        print("Longitude: \(location.coordinate.longitude)")
+        print("Sending weather request...")
 
         Task {
             await viewModel.fetchWeather(
@@ -48,10 +62,12 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
                 longitude: location.coordinate.longitude
             )
 
+            print("Weather request finished.")
+
             if let weather = viewModel.weather {
                 print("Weather retrieved: \(weather.weatherDescription)")
             } else {
-                print(viewModel.errorMessage ?? "Weather unavailable")
+                print("Weather error: \(viewModel.errorMessage ?? "Unknown error")")
             }
         }
     }

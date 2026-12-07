@@ -32,13 +32,29 @@ struct FaceRecognitionService {
 
         request.httpBody = body
 
-        let (data, _) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.shared.data(for: request)
 
-        //Because of the codable, we can easily decode the JSON response into a FaceExpressionResponse object
-        //This is what will be used in the SwiftUI and then added as an attribute to our helper MusicRecommendationViewModel.swift
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw URLError(.badServerResponse)
+        }
+
+        print("Face API status:", httpResponse.statusCode)
+
+        let responseText = String(data: data, encoding: .utf8) ?? "Unable to read response"
+        print("Face API response:", responseText)
+
+        guard (200...299).contains(httpResponse.statusCode) else {
+            throw NSError(
+                domain: "FaceRecognitionService",
+                code: httpResponse.statusCode,
+                userInfo: [NSLocalizedDescriptionKey: responseText]
+            )
+        }
+
         return try JSONDecoder().decode(
             FaceExpressionResponse.self,
             from: data
         )
+        
     }
 }

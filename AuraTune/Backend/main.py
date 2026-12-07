@@ -1,6 +1,6 @@
 
 from fastapi import FastAPI
-#from fastapi.middleware.cors import CORSMiddleware -> Explained below why we don't really need to activate this
+from fastapi.middleware.cors import CORSMiddleware #-> Explained below why we don't really need to activate this
 
 from Routes.weather_routes import router as weather_router
 from Routes.deezer_routes import router as deezer_router
@@ -30,13 +30,13 @@ app.include_router(face_router, prefix="/api")
 app.include_router(transcribe_router, prefix="/api")
 
 
-#app.add_middleware(
-    # CORSMiddleware,
-    # allow_origins=["*"], native iOS apps using URLSession are not subject to browser CORS restrictions. CORS is mainly relevant if you also have a web frontend.
-    # allow_credentials=True, This can be activated if we needed browser based entry, which we currently dont as we're using a swift application
-    # allow_methods=["*"],
-    # allow_headers=["*"],
-#)
+app.add_middleware(
+     CORSMiddleware,
+     allow_origins=["*"], #native iOS apps using URLSession are not subject to browser CORS restrictions. CORS is mainly relevant if you also have a web frontend.
+     allow_credentials=True, # This can be activated if we needed browser based entry, which we currently dont as we're using a swift application
+     allow_methods=["*"],
+     allow_headers=["*"],
+)
 
 
 # Root endpoint (makes it easy to check if the APIs are running)

@@ -152,6 +152,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8BADW9Y75C;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AuraTune/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "AuraTine needs camera access to capture yout current mood";
@@ -184,6 +185,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8BADW9Y75C;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AuraTune/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "AuraTine needs camera access to capture yout current mood";

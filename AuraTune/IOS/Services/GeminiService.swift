@@ -1,6 +1,25 @@
+
 import Foundation
 
-//Even simpler than the other services as we dont use multi-part form-data, just a GeminiRequest struct
+enum GeminiServiceError: LocalizedError {
+    case highDemand
+    case unavailable
+    case serverError(String)
+
+    var errorDescription: String? {
+        switch self {
+        case .highDemand:
+            return "Gemini has reached its usage limit or is experiencing high demand. Please try again later."
+
+        case .unavailable:
+            return "Gemini is temporarily unavailable due to high server demand. Please try again shortly."
+
+        case .serverError(let message):
+            return message
+        }
+    }
+}
+
 struct GeminiService {
 
     func generateSongs(requestBody: GeminiRequest) async throws -> GeminiSongResponse {
@@ -17,7 +36,35 @@ struct GeminiService {
 
         request.httpBody = try JSONEncoder().encode(requestBody)
 
-        let (data, _) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await URLSession.shared.data(for: request)
+
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw GeminiServiceError.serverError(
+                "Invalid response from the server."
+            )
+        }
+
+        // Handle unsuccessful HTTP responses before decoding success.
+        guard (200...299).contains(httpResponse.statusCode) else {
+
+            if httpResponse.statusCode == 429 {
+                throw GeminiServiceError.highDemand
+            }
+
+            if httpResponse.statusCode == 503 {
+                throw GeminiServiceError.unavailable
+            }
+
+            // FastAPI sends its error message in a "detail" field.
+            let errorBody = try? JSONSerialization.jsonObject(
+                with: data
+            ) as? [String: Any]
+
+            let message = errorBody?["detail"] as? String
+                ?? "Playlist generation failed. Please try again."
+
+            throw GeminiServiceError.serverError(message)
+        }
 
         return try JSONDecoder().decode(
             GeminiSongResponse.self,

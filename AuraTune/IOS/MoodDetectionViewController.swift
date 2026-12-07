@@ -42,7 +42,7 @@ class MoodDetectionViewController: UIViewController,
         if let image = info[.originalImage] as? UIImage {
             capturedMoodImage = image
             moodImageView.image = image
-            continueButton.isEnabled = false
+            continueButton.isEnabled = true
 
             analyzeCapturedImage(image)
         }
