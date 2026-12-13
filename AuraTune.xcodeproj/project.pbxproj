@@ -11,22 +11,28 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		C33268A9309D14E10096C060 /* Exceptions for "AuraTune" folder in "AuraTune" target */ = {
+		C33268A9309D14E10096C060 /* Exceptions for "AuraTune/IOS" folder in "AuraTune" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				IOS/Info.plist,
+				Info.plist,
 			);
 			target = C3326896309D14E00096C060 /* AuraTune */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		C3326899309D14E00096C060 /* AuraTune */ = {
+		C3326899309D14E00096C060 /* AuraTune/IOS */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				C33268A9309D14E10096C060 /* Exceptions for "AuraTune" folder in "AuraTune" target */,
+				C33268A9309D14E10096C060 /* Exceptions for "AuraTune/IOS" folder in "AuraTune" target */,
 			);
-			path = AuraTune;
+			path = AuraTune/IOS;
+			sourceTree = "<group>";
+		};
+		C3C99D2730C3228900E20665 /* Backend */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			name = Backend;
+			path = AuraTune/Backend;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -45,7 +51,8 @@
 		C332688E309D14E00096C060 = {
 			isa = PBXGroup;
 			children = (
-				C3326899309D14E00096C060 /* AuraTune */,
+				C3C99D2730C3228900E20665 /* Backend */,
+				C3326899309D14E00096C060 /* AuraTune/IOS */,
 				C3326898309D14E00096C060 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -74,7 +81,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				C3326899309D14E00096C060 /* AuraTune */,
+				C3326899309D14E00096C060 /* AuraTune/IOS */,
 			);
 			name = AuraTune;
 			packageProductDependencies = (
@@ -145,8 +152,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8BADW9Y75C;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AuraTune/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AuraTine needs camera access to capture yout current mood";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "AuraTune uses your location to retrieve local weather for music recommendations";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AuraTune uses your microphone to understand your music preferences";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -156,6 +167,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				"LIBRARY_SEARCH_PATHS[arch=*]" = "$(inherited)";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sofia.AuraTune;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -172,8 +185,12 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 8BADW9Y75C;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = AuraTune/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "AuraTine needs camera access to capture yout current mood";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "AuraTune uses your location to retrieve local weather for music recommendations";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "AuraTune uses your microphone to understand your music preferences";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -183,6 +200,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
+				LIBRARY_SEARCH_PATHS = "$(inherited)";
+				"LIBRARY_SEARCH_PATHS[arch=*]" = "$(inherited)";
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = Sofia.AuraTune;
 				PRODUCT_NAME = "$(TARGET_NAME)";

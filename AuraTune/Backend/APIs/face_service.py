@@ -1,0 +1,87 @@
+
+import os
+
+import requests
+
+from dotenv import load_dotenv
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
+
+FACEPP_API_URL = "https://api-us.faceplusplus.com/facepp/v3/detect"
+
+
+def analyze_face(image_file):
+
+    """
+    Receives an image file and sends it to Face++.
+
+    Returns the detected facial expressions.
+    """
+
+    api_key = os.getenv("TEST_API_KEY")
+    api_secret = os.getenv("TEST_API_SECRET")
+
+    if not api_key or not api_secret:
+        raise ValueError("Face++ API credentials are missing.")
+
+    # These are the attributes needed according to the Detect API
+    # we're using in Face++.
+    data = {
+        "api_key": api_key,
+        "api_secret": api_secret,
+        "return_attributes": "emotion"
+    }
+
+    # FastAPI UploadFile uses .file and .content_type.
+    image_file.file.seek(0)
+
+    #The first represents the original file name, the second the
+    #underlying file object, and the thirs the MIME type like
+    files = {
+        "image_file": (
+            image_file.filename,
+            image_file.file,
+            image_file.content_type
+        )
+    }
+
+    #Send the image to Face++ for analysis. The timeout is set to 30 seconds to avoid long waits.
+    response = requests.post(
+        FACEPP_API_URL,
+        data=data,
+        files=files,
+        timeout=30
+    )
+
+    response.raise_for_status()
+    result = response.json()
+
+    #It may return an error, so we check first before retrieving faces
+    if "faces" not in result:
+        raise ValueError("Invalid response received from Face++.")
+
+    faces = result.get("faces", [])
+
+    if not faces:
+        return {
+            "success": False,
+            "message": "No face detected."
+        }
+
+    # Get the first detected face
+    first_face = faces[0]
+    #Find the dominant emotion by comparing confidence values (getting the max)
+    emotions = first_face["attributes"]["emotion"]
+
+    dominant_emotion = max(emotions, key=emotions.get)
+
+    #The API returns an array of faces and emotions, but our app only need
+    #the dominant emotion of the first detected face (as the user is expected to take
+    #a selfie with only them in frame).
+    return {
+        "success": True,
+        "dominant_emotion": dominant_emotion
+    }
