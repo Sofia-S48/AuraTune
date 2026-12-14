@@ -1,4 +1,5 @@
-1. Description of the app’s architecture. (particular modules and their correlations)
+#AURATUNE OFICIAL README FILE
+##Description of the app’s architecture. (particular modules and their correlations)
     The application uses three main modules: Routes, Services and Models. The  routes define endpoints and handle incoming HTTP requests. The services contain the logic for interacting with external APIs. The models define and validate the structure of incoming and outgoing data. (swift structs).
         ‘Backend’ folder - Backend – FastAPI (Python):
             Intermediary between the iOS application and external APIs.
@@ -16,7 +17,7 @@
             Contains information Xcode needs to understand how to organize, configure, build, and run your iOS application. 
             Defines the project's source files, resources, build settings and execution schemes.
 
-2. Guidelines for system’s configuration and installation, operating instructions, List of files included, troubleshooting:
+##Guidelines for system’s configuration and installation, operating instructions, List of files included, troubleshooting:
     guidelines for system’s configuration and installation:
         Refer to part 3 (requirements files)
     operating instructions: 
@@ -28,7 +29,7 @@
         When running the server and application, it’s important to check that the connection between them works. After running the server, check if you can access the servers health endpoint on your external apple phone “http://<host-local-ip>:8000/health ”. If not, your router, firewall settings, or network settings may be blocking the request as it's an unofficial request. The <host-local-ip>, is simply the ip address your computer has in your network. (make sure both devices are connected to the same network). Simply go to the wifi icon in your desktop, click it, and press the “i” icon, this should now show you all the networks info, including its ip address. 
         Because it’s an iOS application, the only way to run the application is through Xcode on a Mac device. Windows will only be able to run the server in a code editor that has python installed.
 
-3. Lists of packages to install when setting up the environment:
+##Lists of packages to install when setting up the environment:
         Packages to install (through terminal): The packages or SDKs needed are only those to get the necessary API SDKs, python libraries, environment variables, and for FastAPI/uvicorn to run in your machine.
         Open your terminal (instructions in ReadMe file > list of files included) and run the following commands separately
             FastAPI: python -m pip install fastapi
@@ -47,7 +48,7 @@
         (UrlSession is the equivalent to python’s request library, it allows HTTP requests and responses which are needed for API calls)
         You need to have python installed in your code editor! Please look up how to do it for your specific Xcode version.
 
-4. Description of key algorithms
+##Description of key algorithms
         The main algorithms of the application would be those that allow the playlist generation itself, which is the main end goal. That is to say, the API and playlist generation algorithms.
             -> Weather Retrieval Algorithm (Open-Meteo):
                 Purpose: Retrieve the current weather conditions based on the user's geographical location.
@@ -122,7 +123,7 @@
                 7. If the user chooses to connect to Spotify, the application can create and populate a playlist in their account.
                 Result: A personalized playlist recommendation that combines user preferences with environmental and visual context.
 
-5. Description of key classes and application’s layers:
+##Description of key classes and application’s layers:
     The application uses MvvM (Model–View–ViewModel) architecture, which means classes and user interfaces interact with each other through an extra ViewModel class. 
     Because it’s an iOS application, classes are only used for the ViewModel, while the models themselves are swift structs representing requests and responses from the external APIs. 
     Models - Swift structs:
@@ -141,7 +142,7 @@
     ViewModels (swift classes):
         MusicRecommendationViewModel.swift (connects input API responses for playlist generation with Gemini, Deezer and Spotify APIs)
 
-	Application layers: (6 in total)
+##Application layers: (6 in total)
 	Front-end (iOS folder - swift):
         - UI layer: Swift UI classes (user interfaces) pass file (audio/image) or swift struct (gemini request holding user input) to swift services layer by deploying their respective functions.
         - Service layer (Swift): Decode/encode API requests/responses from JSON to swift structs. They communicate with the backend FastAPI server. To do the decoding, they deploy the swift Model layer.
