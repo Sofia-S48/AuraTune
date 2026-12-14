@@ -6,11 +6,17 @@
 //
 
 import Foundation
+// The MusicRecommendationViewModel acts as the central coordinator
+// between the user interface and the application's API services.
+// It manages the data collected from weather, facial expression analysis,
+// voice transcription, Gemini recommendations, and Deezer music searches.
+// It also stores loading states and error messages for the UI.
 
 @MainActor
 class MusicRecommendationViewModel {
-    
-    // MARK: - Services
+// MARK: - Services
+// Instances of the service classes responsible for communicating
+// with the application's external APIs and backend endpoints.
     
     private let weatherService = WeatherService()
     private let deezerService = DeezerService()
@@ -19,7 +25,10 @@ class MusicRecommendationViewModel {
     private let transcriptionService = TranscriptionService()
     
     
-    // MARK: - Recommendation Data
+// MARK: - Recommendation Data
+// Stores the information collected during the recommendation process,
+// including the weather conditions, detected emotion, voice transcript,
+// Gemini recommendations, and matching Deezer tracks.
     
     var weather: WeatherResponse?
     var emotion: String?
@@ -27,12 +36,17 @@ class MusicRecommendationViewModel {
     var recommendedSongs: [RecommendedSong] = []
     var deezerSongs: [Song] = []
     
-    // MARK: - Loading and Error State
+// MARK: - Loading and Error State
+// Tracks whether an asynchronous operation is currently running
+// and stores error messages that can be displayed by the view controllers.
     
     var isLoading = false
     var errorMessage: String?
     
-    //    weather Function
+// Requests weather information using the user's latitude and longitude.
+// The WeatherService communicates with the backend or weather API
+// and returns the current weather conditions.
+// The result is stored in the weather property.
     
     func fetchWeather(latitude: Double, longitude: Double) async {
         isLoading = true
@@ -50,7 +64,10 @@ class MusicRecommendationViewModel {
         }
     }
     
-    //    Face function
+// Sends the captured image data to the facial recognition service.
+// If the API successfully detects an emotion, the dominant emotion
+// is stored in the emotion property.
+// Otherwise, an error message is saved.
     
     func analyzeFace(imageData: Data) async {
         errorMessage = nil
@@ -70,7 +87,9 @@ class MusicRecommendationViewModel {
         }
     }
     
-    //    Transcribe audio function
+// Sends the recorded audio data to the transcription service.
+// If transcription succeeds, the returned text is stored in the
+// transcript property so it can be used when generating recommendations.
     
     func transcribeAudio(audioData: Data) async {
         errorMessage = nil
@@ -91,6 +110,12 @@ class MusicRecommendationViewModel {
     }
     
     //    Gemini function
+
+// Uses Gemini to generate personalized song recommendations.
+// Before making the request, verifies that voice transcription,
+// weather information, and the detected emotion are available.
+// These three inputs are combined into a GeminiRequest.
+// The returned recommendations are stored in recommendedSongs.
     
     
     func generateRecommendations() async {
@@ -140,6 +165,10 @@ class MusicRecommendationViewModel {
     
     
     //    Deezer function
+
+// Searches Deezer for tracks matching the provided query.
+// The DeezerService performs the API request and returns the matching
+// tracks, which are stored in the deezerSongs property.
     
     func searchDeezerTracks(query: String) async {
         errorMessage = nil
@@ -153,7 +182,13 @@ class MusicRecommendationViewModel {
     }
     
     //    main workflow function
-    
+
+// Main workflow method that performs the recommendation process
+// from beginning to end.
+// It retrieves weather information, analyzes the facial expression,
+// transcribes the user's voice input, generates recommendations
+// with Gemini, and searches Deezer for matching tracks.
+// The process stops if one of the required operations fails.    
     func createRecommendations(
         latitude: Double,
         longitude: Double,
@@ -213,7 +248,12 @@ class MusicRecommendationViewModel {
     //    playlist generate function
     
     
-    
+// Generates the final playlist using the information already collected
+// by the ViewModel.
+// First requests song recommendations from Gemini.
+// Then searches Deezer for each recommended song and collects
+// matching results, avoiding duplicate tracks.
+// The final matching songs are stored in deezerSongs.    
     func generatePlaylist() async {
         
         errorMessage = nil
@@ -260,36 +300,3 @@ class MusicRecommendationViewModel {
     }
 }
 
-//@MainActor
-//class MusicRecommendationViewModel: ObservableObject {
-//
-//    @Published var faceResponse: FaceExpressionResponse?
-//    @Published var transcriptionResponse: TranscriptionResponse?
-//    @Published var weatherResponse: WeatherResponse?
-//
-//    @Published var songs: [RecommendedSong] = []
-//
-//    private let geminiService = GeminiService()
-//
-//    func generatePlaylist() async throws {
-//
-//        guard
-//            let face = faceResponse?.faces?.first,
-//            let transcript = transcriptionResponse?.transcript,
-//            let weather = weatherResponse
-//        else {
-//            return
-//        }
-//
-//        let request = GeminiRequest(
-//            transcript: transcript,
-//            emotion: face.dominantEmotion,
-//            weather: weather.weather
-//        )
-//
-//        let response = try await geminiService
-//            .generateSongs(request: request)
-//
-//        songs = response.data?.songs ?? []
-//    }
-//}
