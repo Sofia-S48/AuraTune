@@ -1,33 +1,29 @@
-
+#Import Python libraries to handle HTTP client requests (libraries explained in README and text files)
 import os
-
 import requests
-
 from dotenv import load_dotenv
 from pathlib import Path
 
+#Set the reliable file path in order to resolve .env files (where API keys are)
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 load_dotenv(BASE_DIR / ".env")
 
+#Set the API URL
 FACEPP_API_URL = "https://api-us.faceplusplus.com/facepp/v3/detect"
 
-
+#Reusable function that recieves an image file and connects to Face++ DetectAPI service
 def analyze_face(image_file):
+    #Receives an image file and sends it to Face++.
+    #Returns the detected facial expressions.
 
-    """
-    Receives an image file and sends it to Face++.
-
-    Returns the detected facial expressions.
-    """
-
+    #Get API keys and corroborate them
     api_key = os.getenv("TEST_API_KEY")
     api_secret = os.getenv("TEST_API_SECRET")
 
     if not api_key or not api_secret:
         raise ValueError("Face++ API credentials are missing.")
 
-    # These are the attributes needed according to the Detect API
+    #These are the attributes needed in a request according to the Detect service documentation
     # we're using in Face++.
     data = {
         "api_key": api_key,
@@ -35,11 +31,11 @@ def analyze_face(image_file):
         "return_attributes": "emotion"
     }
 
-    # FastAPI UploadFile uses .file and .content_type.
+    # FastAPI UploadFile uses .file and .content_type to get it's respective breakdown
     image_file.file.seek(0)
 
     #The first represents the original file name, the second the
-    #underlying file object, and the thirs the MIME type like
+    #underlying file object, and the third the MIME type like JPG
     files = {
         "image_file": (
             image_file.filename,
@@ -56,15 +52,16 @@ def analyze_face(image_file):
         timeout=30
     )
 
+    #Checks the HTTP status code the request's response and raises an exception if it failed
     response.raise_for_status()
     result = response.json()
 
-    #It may return an error, so we check first before retrieving faces
+    #It may return an error due to the last function, so we check first before retrieving faces
     if "faces" not in result:
         raise ValueError("Invalid response received from Face++.")
 
     faces = result.get("faces", [])
-
+    #Handle no faces found
     if not faces:
         return {
             "success": False,
@@ -75,10 +72,9 @@ def analyze_face(image_file):
     first_face = faces[0]
     #Find the dominant emotion by comparing confidence values (getting the max)
     emotions = first_face["attributes"]["emotion"]
-
     dominant_emotion = max(emotions, key=emotions.get)
 
-    #The API returns an array of faces and emotions, but our app only need
+    #The API returns an array of faces and emotions, but our app only needs
     #the dominant emotion of the first detected face (as the user is expected to take
     #a selfie with only them in frame).
     return {

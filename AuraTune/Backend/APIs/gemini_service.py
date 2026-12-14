@@ -1,31 +1,33 @@
+#Same logic as Face_Service, refer to it for specific function/library definitions
 import os
 import json
 from pathlib import Path
 
 from dotenv import load_dotenv
+#Built in functions needed from the previously downloaded SDK for Google Gemini API
 from google import genai
 from google.genai import types
 
-
+#Connect to .env holding keys
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
+#Instead of the link, we pass the version
 MODEL_NAME = "gemini-3.8-flash"
 
-
+#Reusable function that recieves 3 inputs (which are the result of the API for Open-Meteo, AssemblyAI and Face++)
 def generate_songs(transcript, weather, emotion):
-    """
-    Receives a text prompt and generates song recommendations
-    in JSON format, containing each song's artist and title.
-    """
-
+    #Receives a text prompt and generates song recommendations in JSON format, containing each song's artist and title.
+    
     api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
         raise ValueError("Gemini API key is missing.")
 
+    #Using Gemini's documentation and follow protocols, this is the way we assign the API key
     client = genai.Client(api_key=api_key)
 
+    #Insert inputs in the pre-defined prompt
     prompt = f"""
     Spoken music preferences:
     {transcript}
@@ -44,6 +46,7 @@ def generate_songs(transcript, weather, emotion):
     Use real songs and artists only.
     """
 
+    #Dividing the instructions and user input for easier comprehension for the model (more accurate results)
     instructions = f"""
     You are a music recommendation assistant for AuraTune.
 
@@ -78,6 +81,8 @@ def generate_songs(transcript, weather, emotion):
     {prompt}
     """
 
+    #Following Gemini API documentation, this is what it expects
+    #in it's response_json_schema attribute if we want to define a return type
     schema = {
         "type": "OBJECT",
         "properties": {
@@ -96,6 +101,7 @@ def generate_songs(transcript, weather, emotion):
         "required": ["songs"]
     }
 
+    #Generate response based on previous inputs (model, content for the prompt, and return type)
     response = client.models.generate_content(
         model=MODEL_NAME,
         contents=instructions,
