@@ -1,9 +1,19 @@
 
 import UIKit
 
+// This view controller manages the mood detection stage of AuraTune.
+// It allows the user to take a picture using the device camera and
+// sends the image to the ViewModel for facial expression analysis.
 class MoodDetectionViewController: UIViewController,
                                    UIImagePickerControllerDelegate,
                                    UINavigationControllerDelegate {
+
+  // Displays the image captured by the user or the test image.
+
+  // Stores the image selected or captured through the camera.
+  
+  // Shared ViewModel used to send image data to the facial recognition service
+  // and store the detected emotion.                                
 
     @IBOutlet weak var moodImageView: UIImageView!
     @IBOutlet weak var takePictureButton: UIButton!
@@ -12,13 +22,20 @@ class MoodDetectionViewController: UIViewController,
     var capturedMoodImage: UIImage?
     var viewModel: MusicRecommendationViewModel!
 
+      // Called when the screen loads.
+    // Disables the Continue button until an image has been selected
+    // and prepares the image view with the available test image.                               
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
         continueButton.isEnabled = false
         loadTestImage()
     }
-
+                                     
+// Checks whether the device camera is available.
+// If it is, configures and displays UIImagePickerController,
+// allowing the user to capture a picture.
     @IBAction func takePictureTapped(_ sender: UIButton) {
 
         guard UIImagePickerController.isSourceTypeAvailable(.camera) else {
@@ -34,6 +51,9 @@ class MoodDetectionViewController: UIViewController,
         present(imagePicker, animated: true)
     }
 
+// Called after the user successfully captures an image.
+// Retrieves the original image, displays it in the image view,
+// stores it for later use, and starts the facial expression analysis.                                
     func imagePickerController(
         _ picker: UIImagePickerController,
         didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]
@@ -49,11 +69,18 @@ class MoodDetectionViewController: UIViewController,
 
         picker.dismiss(animated: true)
     }
-
+                                     
+// Called when the user cancels the camera.
+// Dismisses the image picker and returns to the current screen
+// without processing an image.
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         picker.dismiss(animated: true)
     }
 
+// Converts the captured UIImage into JPEG data so it can be sent
+// to the facial recognition API.
+// The ViewModel processes the image asynchronously and stores the
+// detected emotion when the request succeeds.                                
     private func analyzeCapturedImage(_ image: UIImage) {
 
         guard let imageData = image.jpegData(compressionQuality: 0.8) else {
@@ -72,11 +99,12 @@ class MoodDetectionViewController: UIViewController,
             }
         }
     }
-
+// Navigates to the playlist results screen after the mood detection stage.
     @IBAction func continueTapped(_ sender: UIButton) {
         performSegue(withIdentifier: "showPlaylist", sender: self)
     }
-
+// Passes the captured image and shared ViewModel to PlaylistViewController.
+// This keeps the user's information available when generating the playlist.
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
 
         if segue.identifier == "showPlaylist",
@@ -86,7 +114,9 @@ class MoodDetectionViewController: UIViewController,
             destination.viewModel = viewModel
         }
     }
-
+// Loads the WelcomeMusic image from the application's asset catalog.
+// This image is used as a visual placeholder for testing the screen.
+// It is not automatically sent for facial expression analysis.
     func loadTestImage() {
         if let image = UIImage(named: "WelcomeMusic") {
             capturedMoodImage = image
