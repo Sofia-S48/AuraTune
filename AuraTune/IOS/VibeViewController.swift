@@ -8,11 +8,25 @@
 
 import UIKit
 import CoreLocation
+// This view controller handles the initial stage of the AuraTune app.
+// It requests the user's location and passes the coordinates to the
+// MusicRecommendationViewModel so that weather information can be retrieved.
 
 class VibeViewController: UIViewController, CLLocationManagerDelegate {
 
+    // Shared ViewModel used to store and manage the information collected
+    // throughout the recommendation process, including weather, mood,
+    // voice transcription, and recommended songs.
+
+    // CLLocationManager is responsible for requesting location permission
+    // and retrieving the device's current geographic coordinates.
+
     let viewModel = MusicRecommendationViewModel()
     private let locationManager = CLLocationManager()
+    // Called when the view is first loaded.
+    // Sets this view controller as the location manager's delegate,
+    // requests permission to access the user's location, and begins
+    // the location retrieval process once permission is granted.
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -21,6 +35,10 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
         locationManager.requestWhenInUseAuthorization()
         print("Starting weather request...")
     }
+
+    // Called whenever the user's location permission status changes.
+    // Checks whether location access has been granted, denied, or is still
+    // pending, and performs the appropriate action for each situation.
 
     func locationManagerDidChangeAuthorization(
         _ manager: CLLocationManager
@@ -41,6 +59,11 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
             break
         }
     }
+
+    // Called when the device successfully retrieves its location.
+    // Gets the most recent location and sends its latitude and longitude
+    // to the ViewModel, which uses them to request weather information.
+    // Task allows the asynchronous weather request to run without blocking the UI.
     func locationManager(
         _ manager: CLLocationManager,
         didUpdateLocations locations: [CLLocation]
@@ -72,6 +95,9 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
         }
     }
 
+    // Called when the location manager encounters an error.
+    // Stores a readable error message in the ViewModel so the application
+    // can identify why the location could not be retrieved.
     func locationManager(
         _ manager: CLLocationManager,
         didFailWithError error: Error
@@ -79,6 +105,9 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
         viewModel.errorMessage = "Location error: \(error.localizedDescription)"
         print(viewModel.errorMessage ?? "")
     }
+    // Prepares the next screen before navigation occurs.
+    // Passes the existing ViewModel to PreferencesViewController so that
+    // information collected on this screen remains available throughout the app.
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "GoToMic",
