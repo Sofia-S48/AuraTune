@@ -1,10 +1,30 @@
 import UIKit
 import AVFoundation
 
-
+// This view controller displays the personalized music recommendations.
+// It requests the final playlist from the ViewModel, displays the songs
+// in a UITableView, allows users to listen to previews, and provides
+// the option to create a playlist in Spotify.
 
 
 class PlaylistViewController: UIViewController {
+// IBOutlet connections to the playlist title, song table,
+// Spotify creation button, and error message label.
+
+// AVPlayer is used to play the song previews retrieved from Deezer.
+
+// Stores the index path of the song currently being played.
+
+// Stores the notification observer used to detect when a song preview ends.
+
+// Holds the image captured during the mood detection stage.
+
+// Shared ViewModel containing the user's weather, mood, transcript,
+// generated recommendations, and matching Deezer songs.
+
+// Array containing the songs currently displayed in the table view.
+
+// Service responsible for communicating with the Spotify Web API.
 
     @IBOutlet weak var playlistTitleLabel: UILabel!
     @IBOutlet weak var songTableView: UITableView!
@@ -22,7 +42,10 @@ class PlaylistViewController: UIViewController {
     
     private let spotifyService = SpotifyService()
 
-    
+// Called when the playlist results screen loads.
+// Configures the table view's data source and delegate,
+// sets the row height, hides the error label, and starts
+// generating the personalized playlist.
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -36,7 +59,10 @@ class PlaylistViewController: UIViewController {
 
         generatePlaylist()
     }
-
+// Requests playlist generation from the ViewModel.
+// Once the asynchronous operation finishes, retrieves the matching
+// Deezer songs, refreshes the table view, and displays an error
+// message if the playlist could not be generated.
     private func generatePlaylist() {
 
         Task {
@@ -57,7 +83,10 @@ class PlaylistViewController: UIViewController {
 
     
     private let baseURL = "http://127.0.0.1:8000"
-
+// Searches the application's backend Deezer endpoint using a song query.
+// The response is decoded into DeezerSearchResponse and the resulting
+// tracks are displayed in the table view.
+// This is a separate search helper from the ViewModel workflow.
     private func fetchSongs(query: String) {
         guard let encodedQuery = query.addingPercentEncoding(
             withAllowedCharacters: .urlQueryAllowed
@@ -102,12 +131,16 @@ class PlaylistViewController: UIViewController {
 
 
 extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
-
+// Tells the table view how many rows it should display.
+// Each row represents one song in the songs array.
     func tableView(_ tableView: UITableView,
                    numberOfRowsInSection section: Int) -> Int {
         return songs.count
     }
-
+// Creates and configures each song cell in the table view.
+// Displays the song title, artist, preview URL, and album cover.
+// The play button receives a closure that calls togglePreview()
+// for the corresponding song.
     func tableView(_ tableView: UITableView,
                    cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         
@@ -149,6 +182,11 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
 
         return cell
     }
+// Controls playback of the selected song preview.
+// If the selected song is already playing, playback is paused.
+// Otherwise, the previous preview is stopped and the new preview starts.
+// An observer is also registered to reset the play button when
+// the current preview finishes.
     private func togglePreview(for song: Song, at indexPath: IndexPath) {
 
         guard let previewURL = song.previewURL,
@@ -207,7 +245,14 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
             self.currentPlayingIndexPath = nil
         }
     }
-    
+
+// Handles the user's request to create a Spotify playlist.
+// First checks that songs are available, then starts Spotify
+// authentication. If authentication succeeds, the SpotifyService
+// searches for matching tracks and creates the playlist.
+// On success, the user is redirected to the confirmation screen.
+// If an error occurs, the error message is displayed and the
+// button is re-enabled.
     @IBAction func createSpotifyPlaylistTapped(_ sender: UIButton) {
 
         guard !songs.isEmpty else {
@@ -273,7 +318,9 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
         }
     }
     
-    
+ // Prepares navigation to the Spotify success screen.
+// Passes the URL of the newly created Spotify playlist so that
+// the destination screen can display or open the playlist.   
     override func prepare(
         for segue: UIStoryboardSegue,
         sender: Any?
