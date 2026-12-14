@@ -2,7 +2,18 @@
 import UIKit
 import AVFoundation
 
+// This view controller manages the user's voice input.
+// It records audio through the device microphone, saves the recording
+// temporarily, and sends the audio data to the ViewModel for transcription.
+
 class PreferencesViewController: UIViewController {
+    // Shared ViewModel containing the information collected during the app workflow.
+
+    // AVAudioRecorder manages the recording of audio from the device microphone.
+    
+    // Stores the temporary location of the recorded audio file.
+    
+    // IBOutlet connections to the Record and Continue buttons in the storyboard.
 
     var viewModel: MusicRecommendationViewModel!
 
@@ -16,6 +27,9 @@ class PreferencesViewController: UIViewController {
         super.viewDidLoad()
         
     }
+    // Handles taps on the Record button.
+    // If a recording is already in progress, it stops the recording and begins
+    // transcription. Otherwise, it starts the recording process.
 
     @IBAction func recordButtonTapped(_ sender: UIButton) {
 
@@ -33,6 +47,10 @@ class PreferencesViewController: UIViewController {
         }
     }
 
+    // Configures the shared audio session for recording and playback.
+    // Requests permission to access the microphone before starting the recording.
+    // The permission callback runs asynchronously, so the UI-related work
+    // is dispatched to the main thread.
     private func startRecording() {
 
         let audioSession = AVAudioSession.sharedInstance()
@@ -58,6 +76,10 @@ class PreferencesViewController: UIViewController {
         }
     }
 
+    // Creates the audio file and configures the recording settings.
+    // The recording is saved temporarily in MPEG-4 AAC format with a
+    // sample rate of 44.1 kHz, one audio channel, and high audio quality.
+    // Once the recorder is initialized, recording begins.
     private func beginRecording() {
 
         let fileURL = FileManager.default.temporaryDirectory
@@ -91,6 +113,11 @@ class PreferencesViewController: UIViewController {
         }
     }
 
+    // Loads the recorded audio file into memory as Data.
+    // Sends the audio data to the ViewModel for transcription.
+    // If transcription succeeds, the Continue button becomes available
+    // so the user can proceed to the next screen.
+
     private func transcribeRecording() {
 
         guard let audioURL = audioURL,
@@ -111,9 +138,14 @@ class PreferencesViewController: UIViewController {
         }
     }
 
+    // Navigates to the mood detection screen after the user finishes
+    // providing voice input.
     @IBAction func continueTapped(_ sender: UIButton) {
         performSegue(withIdentifier: "GoToCamera", sender: self)
     }
+    // Passes the shared ViewModel to MoodDetectionViewController.
+    // This allows the next screen to access the transcript and other
+    // information collected earlier in the application.
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "GoToCamera",
