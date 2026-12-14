@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware #-> Explained below why we don't really need to activate this
 
@@ -19,10 +18,7 @@ app = FastAPI(
 
 # Register API routers (similar to adding multiple blueprints to a single Flask app)
 # Adding a prefix to each router ensures that all routes within that router are grouped under a 
-# common path. Its just safer when deploying them, just for us to know the endpoints are all APIs
-# For instance, our face analyzer would look like: POST .../api/face/analyze-expression
-# This also already makes sure all the routes are available under the /api prefix
-# when our swift services call them, so we don't have to worry about the individual route paths.
+# common path.
 app.include_router(weather_router, prefix="/api")
 app.include_router(deezer_router, prefix="/api")
 app.include_router(gemini_router, prefix="/api")
@@ -39,7 +35,8 @@ app.add_middleware(
 )
 
 
-# Root endpoint (makes it easy to check if the APIs are running)
+# Root endpoint (makes it easy to check if the APIs are running) when connecting to an external 
+# apple device
 @app.get("/")
 def home():
     return {
@@ -48,7 +45,7 @@ def home():
     }
 
 
-# Health check endpoint
+# Health check 
 @app.get("/health")
 def health_check():
     return {

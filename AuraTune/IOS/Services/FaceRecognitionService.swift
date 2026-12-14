@@ -10,7 +10,7 @@ struct FaceRecognitionService {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
 
-        //Set the content type to multipart/form-data with a unique boundary, this is what out API expects for file uploads
+        //Set the content type to multipart/form-data with a unique boundary, this is what our API expects for file uploads
         let boundary = UUID().uuidString
         request.setValue(
             "multipart/form-data; boundary=\(boundary)",

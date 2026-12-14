@@ -7,6 +7,7 @@ struct FaceExpressionResponse: Codable {
     let dominantEmotion: String?
     let message: String?
 
+    //Sets the keys for the JSON response
     enum CodingKeys: String, CodingKey {
         case success
         case dominantEmotion = "dominant_emotion"

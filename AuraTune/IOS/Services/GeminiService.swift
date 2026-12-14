@@ -1,6 +1,8 @@
 
 import Foundation
 
+//Same error response we have in our service, where it's not a failure but rather a successful
+//response
 enum GeminiServiceError: LocalizedError {
     case highDemand
     case unavailable
@@ -20,6 +22,7 @@ enum GeminiServiceError: LocalizedError {
     }
 }
 
+//Exact same logic as other APIs, ping our server with respective URL and handle responses
 struct GeminiService {
 
     func generateSongs(requestBody: GeminiRequest) async throws -> GeminiSongResponse {
