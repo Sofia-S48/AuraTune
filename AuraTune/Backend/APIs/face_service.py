@@ -13,9 +13,10 @@ FACEPP_API_URL = "https://api-us.faceplusplus.com/facepp/v3/detect"
 
 #Reusable function that recieves an image file and connects to Face++ DetectAPI service
 def analyze_face(image_file):
-    #Receives an image file and sends it to Face++.
-    #Returns the detected facial expressions.
-
+    """
+        Receives an image file and sends it to Face++.
+        Returns the detected facial expressions.
+    """
     #Get API keys and corroborate them
     api_key = os.getenv("TEST_API_KEY")
     api_secret = os.getenv("TEST_API_SECRET")

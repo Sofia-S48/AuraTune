@@ -12,7 +12,10 @@ load_dotenv(BASE_DIR / ".env")
 
 #Reusable function that recieves audio input from user
 def transcribe_audio(audio_file):
-    #Receives an uploaded audio file and converts speech into text using AssemblyAI.
+    """
+        Receives an uploaded audio file and converts speech into text using AssemblyAI.
+    """
+    
     # Get API key
     api_key = os.getenv("ASSEMBLYAI_API_KEY")
 

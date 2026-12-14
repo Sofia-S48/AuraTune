@@ -1,4 +1,4 @@
-
+#All other routes use the exact same logic. Refer to Face_routes.py for more detailed
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from APIs.gemini_service import generate_songs
@@ -8,16 +8,18 @@ router = APIRouter(
     tags=["Gemini"]
 )
 
-
+#Use a temporary geminiRequest class (like the struct in swift to simulate the structure in the function)
+#because swift is going to send a struct containing the weather/transcript/emotion.
 class GeminiRequest(BaseModel):
     transcript: str
     weather: str
     emotion: str
 
-
+#Create and endPoint for song generation with gemini
 @router.post("/generate-songs")
 def generate_song_recommendations(request: GeminiRequest):
 
+    #Same logic as other routes, handle incomplete requests and error responses
     if not request.transcript.strip():
         raise HTTPException(
             status_code=400,
@@ -37,6 +39,7 @@ def generate_song_recommendations(request: GeminiRequest):
         )
 
     try:
+        #try service function and pass values
         result = generate_songs(
             request.transcript,
             request.weather,
@@ -54,6 +57,7 @@ def generate_song_recommendations(request: GeminiRequest):
             detail=str(error)
         )
 
+    #Get/handle specific gemini errors due to the high demand case (because it's still a successfull response)
     except Exception as error:
         print("Gemini error:", repr(error))
 

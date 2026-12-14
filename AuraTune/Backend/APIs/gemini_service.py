@@ -17,7 +17,9 @@ MODEL_NAME = "gemini-3.8-flash"
 
 #Reusable function that recieves 3 inputs (which are the result of the API for Open-Meteo, AssemblyAI and Face++)
 def generate_songs(transcript, weather, emotion):
-    #Receives a text prompt and generates song recommendations in JSON format, containing each song's artist and title.
+    """
+        Receives a text prompt and generates song recommendations in JSON format, containing each song's artist and title.
+    """
     
     api_key = os.getenv("GEMINI_API_KEY")
 
