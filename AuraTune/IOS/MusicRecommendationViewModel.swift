@@ -19,6 +19,7 @@ class MusicRecommendationViewModel {
 // with the application's external APIs and backend endpoints.
     
     // Each service isolates one API integration from the UI and recommendation workflow.
+    // Each service isolates one API integration from the UI and recommendation workflow.
     private let weatherService = WeatherService()
     private let deezerService = DeezerService()
     private let geminiService = GeminiService()
@@ -31,6 +32,7 @@ class MusicRecommendationViewModel {
 // including the weather conditions, detected emotion, voice transcript,
 // Gemini recommendations, and matching Deezer tracks.
     
+    // Optional because each value becomes available only after its corresponding request succeeds.
     // Optional because each value becomes available only after its corresponding request succeeds.
     var weather: WeatherResponse?
     var emotion: String?
@@ -121,6 +123,7 @@ class MusicRecommendationViewModel {
     
     
     // Requires all three personalization inputs before asking the backend to call Gemini.
+    // Requires all three personalization inputs before asking the backend to call Gemini.
     func generateRecommendations() async {
         
         guard let transcript = transcript, !transcript.isEmpty else {
@@ -174,6 +177,7 @@ class MusicRecommendationViewModel {
 // tracks, which are stored in the deezerSongs property.
     
     // Performs one Deezer search and stores its results; the playlist flow uses the first match.
+    // Performs one Deezer search and stores its results; the playlist flow uses the first match.
     func searchDeezerTracks(query: String) async {
         errorMessage = nil
         
@@ -195,6 +199,8 @@ class MusicRecommendationViewModel {
 // The process stops if one of the required operations fails.    
     // Full orchestration method: runs all collection and matching stages from supplied raw inputs.
     // The current screen-based flow instead collects inputs on earlier screens and calls generatePlaylist().
+    // Full orchestration method: runs all collection and matching stages from supplied raw inputs.
+    // The screen-based flow instead collects inputs on earlier screens and calls generatePlaylist().
     func createRecommendations(
         latitude: Double,
         longitude: Double,
@@ -260,6 +266,8 @@ class MusicRecommendationViewModel {
 // Then searches Deezer for each recommended song and collects
 // matching results, avoiding duplicate tracks.
 // The final matching songs are stored in deezerSongs.    
+    // Uses the already-collected transcript, weather, and emotion; it does not capture them again.
+    // It asks Gemini for recommendations, searches Deezer for each one, and saves unique matches.
     // Uses the already-collected transcript, weather, and emotion; it does not capture them again.
     // It asks Gemini for recommendations, searches Deezer for each one, and saves unique matches.
     func generatePlaylist() async {
