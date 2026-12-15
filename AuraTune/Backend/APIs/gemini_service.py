@@ -15,6 +15,9 @@ load_dotenv(BASE_DIR / ".env")
 #Instead of the link, we pass the version
 MODEL_NAME = "gemini-3.8-flash"
 
+# Reusable recommendation function. It combines the transcript from AssemblyAI,
+# current weather from Open-Meteo, and the detected expression from Face++ into one prompt.
+# Gemini returns structured song recommendations that the iOS app later matches through Deezer.
 #Reusable function that recieves 3 inputs (which are the result of the API for Open-Meteo, AssemblyAI and Face++)
 def generate_songs(transcript, weather, emotion):
     """
@@ -29,7 +32,7 @@ def generate_songs(transcript, weather, emotion):
     #Using Gemini's documentation and follow protocols, this is the way we assign the API key
     client = genai.Client(api_key=api_key)
 
-    #Insert inputs in the pre-defined prompt
+    # Combine the three collected personalization signals into the user-context portion of the prompt.
     prompt = f"""
     Spoken music preferences:
     {transcript}
@@ -48,7 +51,7 @@ def generate_songs(transcript, weather, emotion):
     Use real songs and artists only.
     """
 
-    #Dividing the instructions and user input for easier comprehension for the model (more accurate results)
+    # Separate the assistant's output rules from the user's collected context.
     instructions = f"""
     You are a music recommendation assistant for AuraTune.
 
@@ -103,7 +106,7 @@ def generate_songs(transcript, weather, emotion):
         "required": ["songs"]
     }
 
-    #Generate response based on previous inputs (model, content for the prompt, and return type)
+    # Ask Gemini to return JSON that follows the schema defined above.
     response = client.models.generate_content(
         model=MODEL_NAME,
         contents=instructions,
