@@ -2,12 +2,14 @@ import httpx
 
 
 
+# Open-Meteo endpoint used to retrieve forecast and current-condition data.
 BASE_URL = "https://api.open-meteo.com/v1/forecast"
 
 
 def get_weather_description(weather_code: int) -> str:
     """Convert Open-Meteo weather codes into readable descriptions."""
 
+    # Translate Open-Meteo numeric weather codes into readable descriptions.
     weather_codes = {
         0: "Clear sky",
         1: "Mainly clear",
@@ -35,12 +37,14 @@ def get_weather_description(weather_code: int) -> str:
         99: "Thunderstorm with heavy hail",
     }
 
+    # Provide a fallback description when the API returns an unlisted code.
     return weather_codes.get(weather_code, "Unknown weather")
 
 
 async def get_weather(latitude: float, longitude: float):
     """Retrieve current weather from Open-Meteo."""
 
+    # Request the current measurements needed by AuraTune's recommendation workflow.
     params = {
         "latitude": latitude,
         "longitude": longitude,
@@ -60,10 +64,12 @@ async def get_weather(latitude: float, longitude: float):
 
         data = response.json()
 
+    # Extract the current-condition section from the Open-Meteo response.
     current = data["current"]
 
     weather_code = current["weather_code"]
 
+    # Return a normalized response that matches the iOS WeatherResponse model.
     return {
         "temperature": current["temperature_2m"],
         "feels_like": current["apparent_temperature"],
