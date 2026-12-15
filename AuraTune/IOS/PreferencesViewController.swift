@@ -7,6 +7,7 @@ import AVFoundation
 // temporarily, and sends the audio data to the ViewModel for transcription.
 
 class PreferencesViewController: UIViewController {
+    // The shared ViewModel carries weather and voice data forward to the mood and playlist screens.
     // Shared ViewModel containing the information collected during the app workflow.
 
     // AVAudioRecorder manages the recording of audio from the device microphone.
@@ -17,12 +18,16 @@ class PreferencesViewController: UIViewController {
 
     var viewModel: MusicRecommendationViewModel!
 
+    // Keeps the active recorder available so the user can stop the current recording.
     private var audioRecorder: AVAudioRecorder?
+    // Retains the temporary recording's URL so its audio data can be loaded for transcription.
     private var audioURL: URL?
 
+    // Storyboard controls used to start/stop recording and continue after transcription succeeds.
     @IBOutlet weak var recordButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
 
+    // Called after the storyboard has loaded this screen and connected its outlets.
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -140,6 +145,7 @@ class PreferencesViewController: UIViewController {
 
     // Navigates to the mood detection screen after the user finishes
     // providing voice input.
+    // Continue is enabled after a transcript is available; navigation then moves to the camera screen.
     @IBAction func continueTapped(_ sender: UIButton) {
         performSegue(withIdentifier: "GoToCamera", sender: self)
     }

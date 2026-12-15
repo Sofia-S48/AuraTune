@@ -10,6 +10,9 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
+# Reusable service function that accepts the uploaded recording from the iOS app.
+# It reads the audio bytes, submits them to AssemblyAI, and returns the transcript
+# in the success/message structure expected by the iOS TranscriptionResponse model.
 #Reusable function that recieves audio input from user
 def transcribe_audio(audio_file):
     """
@@ -22,7 +25,7 @@ def transcribe_audio(audio_file):
     if not api_key:
         raise ValueError("AssemblyAI API key is missing.")
 
-    # Read audio file (FastAPI UploadFile, very similar to reading an image file in face_service)
+    # Rewind the uploaded file before reading its complete contents into memory.
     audio_file.file.seek(0)
     audio_bytes = audio_file.file.read()
 
@@ -35,7 +38,7 @@ def transcribe_audio(audio_file):
     # Create transcriber (similar to gemini_service built-in generate_content)
     transcriber = aai.Transcriber()
 
-    # Transcribe audio (similar to gemini_service built-in generate_content)
+    # Submit the audio bytes to AssemblyAI and wait for the transcription result.
     transcript = transcriber.transcribe(audio_bytes)
 
     # Check for transcription errors

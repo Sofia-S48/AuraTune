@@ -11,19 +11,23 @@ load_dotenv(BASE_DIR / ".env")
 #Set the API URL
 FACEPP_API_URL = "https://api-us.faceplusplus.com/facepp/v3/detect"
 
+# Reusable service function that sends an uploaded image to Face++ for expression analysis.
+# The route layer validates the upload; this function handles credentials, the provider request,
+# and conversion of the provider response into AuraTune's simpler response format.
 #Reusable function that recieves an image file and connects to Face++ DetectAPI service
 def analyze_face(image_file):
     """
         Receives an image file and sends it to Face++.
         Returns the detected facial expressions.
     """
-    #Get API keys and corroborate them
+    # Read the Face++ credentials from the backend environment file.
     api_key = os.getenv("TEST_API_KEY")
     api_secret = os.getenv("TEST_API_SECRET")
 
     if not api_key or not api_secret:
         raise ValueError("Face++ API credentials are missing.")
 
+    # Request only the emotion attributes because AuraTune uses the dominant expression for personalization.
     #These are the attributes needed in a request according to the Detect service documentation
     # we're using in Face++.
     data = {
@@ -45,7 +49,7 @@ def analyze_face(image_file):
         )
     }
 
-    #Send the image to Face++ for analysis. The timeout is set to 30 seconds to avoid long waits.
+    # Send the image to Face++ and limit how long the backend waits for the external service.
     response = requests.post(
         FACEPP_API_URL,
         data=data,
@@ -71,7 +75,7 @@ def analyze_face(image_file):
 
     # Get the first detected face
     first_face = faces[0]
-    #Find the dominant emotion by comparing confidence values (getting the max)
+    # Select the emotion with the highest confidence score from the first detected face.
     emotions = first_face["attributes"]["emotion"]
     dominant_emotion = max(emotions, key=emotions.get)
 

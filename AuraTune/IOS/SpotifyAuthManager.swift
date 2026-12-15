@@ -4,24 +4,32 @@ import CryptoKit
 import Security
 import UIKit
 
+// Manages Spotify's browser-based authorization flow and exchanges the returned code for tokens.
+// The shared instance is used by the playlist screen when the user chooses Spotify export.
+// Manages Spotify's browser-based authorization flow and exchanges the returned code for tokens.
+// The shared instance is used by the playlist screen when the user chooses Spotify export.
 class SpotifyAuthManager: NSObject,
                           ASWebAuthenticationPresentationContextProviding {
 
+    // Singleton keeps one authentication session and its temporary PKCE/state values.
     static let shared = SpotifyAuthManager()
 
     private let clientID = "31b6c23b223c4346abfe06303f46e2e4"
     private let redirectURI = "auratune-login://callback"
 
+    // Requests permission to create public and private playlists for the signed-in user.
     private let scopes = [
         "playlist-modify-public",
         "playlist-modify-private"
     ]
 
+    // PKCE verifier and OAuth state are generated for each login attempt and checked on callback.
     private var verifier = ""
     private var state = ""
 
     private var authSession: ASWebAuthenticationSession?
 
+    // Tokens returned by Spotify; the access token is passed to SpotifyService for API requests.
     private(set) var accessToken: String?
     private(set) var refreshToken: String?
 
@@ -31,9 +39,11 @@ class SpotifyAuthManager: NSObject,
 
     // MARK: - Start Spotify Login
 
+    // Starts Spotify authorization, validates the callback, then exchanges its code for an access token.
     func login(completion: @escaping (Result<String, Error>) -> Void) {
 
         do {
+            // PKCE protects the authorization-code exchange without embedding a client secret in the app.
             verifier = try generateCodeVerifier()
             state = UUID().uuidString
 
@@ -69,6 +79,7 @@ class SpotifyAuthManager: NSObject,
                     return
                 }
 
+                // Accept the callback only when its state matches this login attempt.
                 guard
                     let callbackURL = callbackURL,
                     let callbackComponents = URLComponents(
@@ -114,6 +125,7 @@ class SpotifyAuthManager: NSObject,
 
     // MARK: - Generate PKCE Verifier
 
+    // Creates a cryptographically random verifier required by Spotify's PKCE authorization flow.
     private func generateCodeVerifier() throws -> String {
 
         var bytes = [UInt8](repeating: 0, count: 32)
@@ -133,6 +145,7 @@ class SpotifyAuthManager: NSObject,
 
     // MARK: - Generate PKCE Challenge
 
+    // Hashes the verifier with SHA-256 and URL-safe Base64-encodes it for the authorization request.
     private func generateCodeChallenge(from verifier: String) -> String {
 
         let data = Data(verifier.utf8)
@@ -143,6 +156,10 @@ class SpotifyAuthManager: NSObject,
 
     // MARK: - Exchange Authorization Code
 
+    // Sends the authorization code and original verifier to Spotify's token endpoint.
+    // Stores the returned tokens and reports the access token to the login completion handler.
+    // Sends the authorization code and original verifier to Spotify's token endpoint.
+    // Stores the returned tokens and reports the access token to the login completion handler.
     private func exchangeCodeForToken(
         code: String,
         completion: @escaping (Result<String, Error>) -> Void
@@ -214,6 +231,7 @@ class SpotifyAuthManager: NSObject,
 
     // MARK: - Presentation Context
 
+    // Supplies the active app window that AuthenticationServices uses to present the login sheet.
     func presentationAnchor(
         for session: ASWebAuthenticationSession
     ) -> ASPresentationAnchor {
@@ -228,6 +246,7 @@ class SpotifyAuthManager: NSObject,
 
 // MARK: - Token Response
 
+// Decodes the token fields returned by Spotify's authorization endpoint.
 struct SpotifyTokenResponse: Decodable {
     let access_token: String
     let token_type: String
@@ -238,6 +257,7 @@ struct SpotifyTokenResponse: Decodable {
 
 // MARK: - Errors
 
+// Describes failures that can occur while building, presenting, or completing Spotify login.
 enum SpotifyAuthError: Error {
     case invalidURL
     case invalidState
@@ -250,6 +270,7 @@ enum SpotifyAuthError: Error {
 
 // MARK: - Base64 URL Encoding
 
+// Converts standard Base64 output into the URL-safe format required by PKCE.
 extension Data {
 
     func base64URLEncodedString() -> String {

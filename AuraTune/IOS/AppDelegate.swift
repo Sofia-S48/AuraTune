@@ -7,11 +7,13 @@
 
 import UIKit
 
+// Handles application-level launch and scene configuration callbacks.
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
 
 
+    // Called once the application has finished launching; no additional setup is currently required.
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // Override point for customization after application launch.
         return true
@@ -29,6 +31,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
             sessionRole: connectingSceneSession.role
         )
 
+        // Assign SceneDelegate to manage the connected window and storyboard navigation.
         configuration.delegateClass = SceneDelegate.self
 
         return configuration

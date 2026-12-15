@@ -7,11 +7,14 @@
 
 import UIKit
 
+// Configures the app's window and initial storyboard screen for each connected scene.
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
+    // The window that hosts the storyboard's initial view controller.
     var window: UIWindow?
 
 
+    // Builds the main window when iOS connects a new scene session.
     func scene(
         _ scene: UIScene,
         willConnectTo session: UISceneSession,
