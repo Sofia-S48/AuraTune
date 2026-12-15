@@ -3,6 +3,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 from APIs.gemini_service import generate_songs
 
+# Group Gemini recommendation endpoints under the /gemini URL prefix.
 router = APIRouter(
     prefix="/gemini",
     tags=["Gemini"]
@@ -16,10 +17,12 @@ class GeminiRequest(BaseModel):
     emotion: str
 
 #Create and endPoint for song generation with gemini
+# Accept the user's voice transcript, weather conditions, and detected emotion.
 @router.post("/generate-songs")
 def generate_song_recommendations(request: GeminiRequest):
 
     #Same logic as other routes, handle incomplete requests and error responses
+    # Validate each input so Gemini receives meaningful context for recommendations.
     if not request.transcript.strip():
         raise HTTPException(
             status_code=400,
@@ -38,6 +41,7 @@ def generate_song_recommendations(request: GeminiRequest):
             detail="The emotion cannot be empty."
         )
 
+    # Delegate prompt construction and song generation to the Gemini service.
     try:
         #try service function and pass values
         result = generate_songs(
@@ -62,6 +66,7 @@ def generate_song_recommendations(request: GeminiRequest):
         print("Gemini error:", repr(error))
 
         # Read the status code returned by the Gemini SDK.
+        # Read the status code supplied by the Gemini SDK, when available.
         status_code = getattr(error, "code", None)
 
         try:
