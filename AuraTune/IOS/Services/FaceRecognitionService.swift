@@ -1,11 +1,13 @@
 import Foundation
 
 // Uploads a captured photo to AuraTune's backend, which forwards it to Face++ for expression analysis.
+// Uploads a captured photo to AuraTune's backend, which forwards it to Face++ for expression analysis.
 struct FaceRecognitionService {
     //It returns a FaceExpressionResponse object, which is a struct that contains the results of the face expression analysis request.
     func analyzeExpression(imageData: Data) async throws -> FaceExpressionResponse {
 
         //Define URL for API endpoint and corresponding method
+        // This endpoint expects an image field in a multipart/form-data POST request.
         // This endpoint expects an image field in a multipart/form-data POST request.
         let url = URL(string: "\(APIConfig.baseURL)/face/analyze-expression")!
 
@@ -35,6 +37,7 @@ struct FaceRecognitionService {
         request.httpBody = body
 
         // Wait for the backend response before validating its HTTP status and decoding the result.
+        // Wait for the backend response before validating its HTTP status and decoding the result.
         let (data, response) = try await URLSession.shared.data(for: request)
 
         guard let httpResponse = response as? HTTPURLResponse else {
@@ -54,6 +57,7 @@ struct FaceRecognitionService {
             )
         }
 
+        // Convert the backend JSON into the response model consumed by the ViewModel.
         // Convert the backend JSON into the response model consumed by the ViewModel.
         return try JSONDecoder().decode(
             FaceExpressionResponse.self,
