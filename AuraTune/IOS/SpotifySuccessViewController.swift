@@ -13,7 +13,6 @@ class SpotifySuccessViewController: UIViewController {
     }
 
     // Opens the playlist URL supplied during segue preparation; does nothing if no URL was passed.
-    // Opens the playlist URL supplied during segue preparation; does nothing if no URL was passed.
     @IBAction func openSpotifyTapped(_ sender: UIButton) {
         guard let url = spotifyPlaylistURL else {
             return
@@ -24,12 +23,10 @@ class SpotifySuccessViewController: UIViewController {
     }
 
     // Returns to the previous AuraTune screen without restarting the recommendation workflow.
-    // Returns to the previous AuraTune screen without restarting the recommendation workflow.
     @IBAction func backToAuraTuneTapped(_ sender: UIButton) {
         navigationController?.popViewController(animated: true)
 
     }
-    // Set by PlaylistViewController when navigating to this success screen.
     // Set by PlaylistViewController when navigating to this success screen.
     var spotifyPlaylistURL: URL?
 
