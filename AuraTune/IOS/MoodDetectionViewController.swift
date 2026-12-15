@@ -15,11 +15,14 @@ class MoodDetectionViewController: UIViewController,
   // Shared ViewModel used to send image data to the facial recognition service
   // and store the detected emotion.                                
 
+    // Storyboard outlets for the displayed image and the camera/continue controls.
     @IBOutlet weak var moodImageView: UIImageView!
     @IBOutlet weak var takePictureButton: UIButton!
     @IBOutlet weak var continueButton: UIButton!
 
+    // Keeps the user's captured photo so it can also be passed to the playlist screen.
     var capturedMoodImage: UIImage?
+    // Same ViewModel instance received from PreferencesViewController; stores the detected emotion.
     var viewModel: MusicRecommendationViewModel!
 
       // Called when the screen loads.
@@ -100,6 +103,7 @@ class MoodDetectionViewController: UIViewController,
         }
     }
 // Navigates to the playlist results screen after the mood detection stage.
+    // Proceeds to playlist generation after the mood-analysis step has been completed.
     @IBAction func continueTapped(_ sender: UIButton) {
         performSegue(withIdentifier: "showPlaylist", sender: self)
     }
