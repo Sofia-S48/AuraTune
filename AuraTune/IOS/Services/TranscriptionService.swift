@@ -1,8 +1,10 @@
 import Foundation
 
 //Same logic as the FaceRecognitionService, but for audio transcription instead of face expression analysis
+// Uploads the recorded M4A audio to AuraTune's backend for speech-to-text transcription.
 struct TranscriptionService {
 
+    // Packages the recording as multipart form data and decodes the backend's transcription response.
     func transcribe(audioData: Data) async throws -> TranscriptionResponse {
 
         //Configure URL endpoint and method
@@ -35,6 +37,7 @@ struct TranscriptionService {
         //Put the completed multi-part form-data body in the request
         request.httpBody = body
 
+        // The backend returns JSON containing the transcription result and status information.
         let (data, _) = try await URLSession.shared.data(for: request)
 
         //Same logic, return the struct that represents our transcription response
