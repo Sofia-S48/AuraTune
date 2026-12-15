@@ -27,7 +27,6 @@ class PlaylistViewController: UIViewController {
 // Service responsible for communicating with the Spotify Web API.
 
     // Storyboard outlets for the playlist heading, song list, Spotify action, and error feedback.
-    // Storyboard outlets for the playlist heading, song list, Spotify action, and error feedback.
     @IBOutlet weak var playlistTitleLabel: UILabel!
     @IBOutlet weak var songTableView: UITableView!
     @IBOutlet weak var createSpotifyButton: UIButton!
@@ -35,26 +34,19 @@ class PlaylistViewController: UIViewController {
     @IBOutlet weak var errorLabel: UILabel!
     
     // Holds the player for the currently selected Deezer preview, if one is playing.
-    // Holds the player for the currently selected Deezer preview, if one is playing.
     private var audioPlayer: AVPlayer?
-    // Identifies the table row whose preview is currently active.
     // Identifies the table row whose preview is currently active.
     private var currentPlayingIndexPath: IndexPath?
     // Observes the end of the current preview so its Play button can be reset.
-    // Observes the end of the current preview so its Play button can be reset.
     private var playbackObserver: NSObjectProtocol?
-    // Image passed from the mood screen; retained for this screen's workflow/UI.
     // Image passed from the mood screen; retained for this screen's workflow/UI.
     var moodImage: UIImage?
     // Shared ViewModel containing the Gemini recommendations and Deezer matches.
-    // Shared ViewModel containing the Gemini recommendations and Deezer matches.
     var viewModel: MusicRecommendationViewModel!
-    // Local array used as the table view's data source after playlist generation completes.
     // Local array used as the table view's data source after playlist generation completes.
     var songs: [Song] = []
     
     
-    // Handles Spotify track matching and playlist creation after authentication succeeds.
     // Handles Spotify track matching and playlist creation after authentication succeeds.
     private let spotifyService = SpotifyService()
 
@@ -207,7 +199,6 @@ extension PlaylistViewController: UITableViewDataSource, UITableViewDelegate {
 // Otherwise, the previous preview is stopped and the new preview starts.
 // An observer is also registered to reset the play button when
 // the current preview finishes.
-    // Deezer preview URLs are optional, so playback is skipped when a track has no valid preview.
     // Deezer preview URLs are optional, so playback is skipped when a track has no valid preview.
     private func togglePreview(for song: Song, at indexPath: IndexPath) {
 
