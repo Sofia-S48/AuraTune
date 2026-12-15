@@ -103,7 +103,7 @@ class MoodDetectionViewController: UIViewController,
         }
     }
 // Navigates to the playlist results screen after the mood detection stage.
-    // Proceeds to playlist generation after the mood-analysis step has been completed.
+    // Navigates to the playlist screen; the screen expects the asynchronous mood-analysis request to have finished.
     @IBAction func continueTapped(_ sender: UIButton) {
         performSegue(withIdentifier: "showPlaylist", sender: self)
     }
