@@ -5,6 +5,7 @@ import Foundation
 // searches for matching tracks, and adds those tracks to the playlist.
 struct SpotifyService {
 // Base URL used for requests to the Spotify Web API.
+    // All playlist creation, track search, and playlist-item requests use Spotify's Web API base URL.
     private let baseURL = "https://api.spotify.com/v1"
 
     // MARK: - Create Spotify Playlist
@@ -71,6 +72,7 @@ struct SpotifyService {
             }
         }
 
+        // Spotify cannot create a useful AuraTune playlist if none of the recommended songs match.
         guard !trackURIs.isEmpty else {
             throw SpotifyServiceError.noTracksFound
         }
@@ -147,6 +149,7 @@ struct SpotifyService {
 
         let data = try await send(request)
 
+        // Decode the search response and use its first matching track URI, if one exists.
         let result = try JSONDecoder().decode(
             SpotifySearchResponse.self,
             from: data
@@ -193,6 +196,7 @@ struct SpotifyService {
 // MARK: - Spotify Models
 // Data structures used to encode requests and decode responses
 // exchanged with the Spotify Web API.
+// Minimal user model retained for decoding a Spotify user identifier where needed.
 private struct SpotifyUser: Decodable {
     let id: String
 }
@@ -218,6 +222,7 @@ private struct SpotifyPlaylistResponse: Decodable {
     let external_urls: SpotifyExternalURLs
 }
 
+// Contains the external Spotify URL returned for the created playlist.
 private struct SpotifyExternalURLs: Decodable {
     let spotify: String
 }
@@ -226,10 +231,12 @@ private struct SpotifySearchResponse: Decodable {
     let tracks: SpotifyTrackResults
 }
 
+// Wraps the list of matching tracks in Spotify's search response.
 private struct SpotifyTrackResults: Decodable {
     let items: [SpotifyTrack]
 }
 
+// Holds the Spotify URI required when adding a track to a playlist.
 private struct SpotifyTrack: Decodable {
     let uri: String
 }
