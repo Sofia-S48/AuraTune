@@ -21,7 +21,9 @@ class VibeViewController: UIViewController, CLLocationManagerDelegate {
     // CLLocationManager is responsible for requesting location permission
     // and retrieving the device's current geographic coordinates.
 
+    // Create one ViewModel here and pass this same instance through every later screen.
     let viewModel = MusicRecommendationViewModel()
+    // Manages the location permission prompt and the one-time location request used for weather.
     private let locationManager = CLLocationManager()
     // Called when the view is first loaded.
     // Sets this view controller as the location manager's delegate,
