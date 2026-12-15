@@ -4,6 +4,7 @@ import Foundation
 //Same error response we have in our service, where it's not a failure but rather a successful
 //response
 // Represents backend/Gemini failures in terms the iOS app can display to the user.
+// Represents backend/Gemini failures in terms the iOS app can display to the user.
 enum GeminiServiceError: LocalizedError {
     case highDemand
     case unavailable
@@ -25,8 +26,10 @@ enum GeminiServiceError: LocalizedError {
 
 //Exact same logic as other APIs, ping our server with respective URL and handle responses
 // Sends the collected voice transcript, weather description, and detected emotion to AuraTune's backend.
+// Sends the collected voice transcript, weather description, and detected emotion to AuraTune's backend.
 struct GeminiService {
 
+    // Encodes the personalization inputs as JSON, posts them to FastAPI, and decodes its response.
     // Encodes the personalization inputs as JSON, posts them to FastAPI, and decodes its response.
     func generateSongs(requestBody: GeminiRequest) async throws -> GeminiSongResponse {
 
@@ -40,6 +43,7 @@ struct GeminiService {
             forHTTPHeaderField: "Content-Type"
         )
 
+        // Match the JSON structure expected by the backend GeminiRequest model.
         // Match the JSON structure expected by the backend GeminiRequest model.
         request.httpBody = try JSONEncoder().encode(requestBody)
 
@@ -73,6 +77,7 @@ struct GeminiService {
             throw GeminiServiceError.serverError(message)
         }
 
+        // Decode the backend's success/message/data response into the iOS model.
         // Decode the backend's success/message/data response into the iOS model.
         return try JSONDecoder().decode(
             GeminiSongResponse.self,
