@@ -19,7 +19,6 @@ class MusicRecommendationViewModel {
 // with the application's external APIs and backend endpoints.
     
     // Each service isolates one API integration from the UI and recommendation workflow.
-    // Each service isolates one API integration from the UI and recommendation workflow.
     private let weatherService = WeatherService()
     private let deezerService = DeezerService()
     private let geminiService = GeminiService()
@@ -32,7 +31,6 @@ class MusicRecommendationViewModel {
 // including the weather conditions, detected emotion, voice transcript,
 // Gemini recommendations, and matching Deezer tracks.
     
-    // Optional because each value becomes available only after its corresponding request succeeds.
     // Optional because each value becomes available only after its corresponding request succeeds.
     var weather: WeatherResponse?
     var emotion: String?
@@ -123,7 +121,6 @@ class MusicRecommendationViewModel {
     
     
     // Requires all three personalization inputs before asking the backend to call Gemini.
-    // Requires all three personalization inputs before asking the backend to call Gemini.
     func generateRecommendations() async {
         
         guard let transcript = transcript, !transcript.isEmpty else {
@@ -176,7 +173,6 @@ class MusicRecommendationViewModel {
 // The DeezerService performs the API request and returns the matching
 // tracks, which are stored in the deezerSongs property.
     
-    // Performs one Deezer search and stores its results; the playlist flow uses the first match.
     // Performs one Deezer search and stores its results; the playlist flow uses the first match.
     func searchDeezerTracks(query: String) async {
         errorMessage = nil
