@@ -29,7 +29,7 @@ async def search_tracks(query: str, limit: int = 10):
 
         # Deezer may not provide a preview for every track, so keep the URL optional.
         # Keep preview availability explicit so the app can handle tracks without previews.
-    preview_url = track.get("preview")
+        preview_url = track.get("preview")
 
         tracks.append({
             "id": track.get("id"),
